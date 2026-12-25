@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none';"
+    />
+    <title>Boom Live Wallpaper Studio</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="drop-overlay" class="drop-overlay hidden">
+      <div class="drop-box">
+        <div class="drop-icon">+</div>
+        <div class="drop-title">Drop to add wallpaper</div>
+        <div class="drop-sub">MP4, WebM, MKV, MOV, PNG, JPG, WebP</div>
+      </div>
+    </div>
+
+    <div class="studio-shell">
+      <!-- Slim Minimal Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="brand">
+            <img class="brand-crest" src="/logo.png" width="28" height="28" alt="Boom" />
+            <div class="brand-lockup">
+              <span class="brand-name">Boom</span>
+              <span class="brand-sub">Studio</span>
+            </div>
+          </div>
+
+          <nav class="side-nav" aria-label="Workspace">
+            <button id="nav-library" class="nav-item active" data-view="library">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              </svg>
+              <span>Library</span>
+            </button>
+            <button id="nav-screens" class="nav-item" data-view="screens">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="13" rx="2"></rect>
+                <path d="M8 20h8M12 17v3"></path>
+              </svg>
+              <span>Screens</span>
+              <span id="nav-screen-count" class="nav-badge">1</span>
+            </button>
+            <button id="settings-btn" class="nav-item" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+              <span>Settings</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-status-row">
+            <span id="status-dot" class="status-dot"></span>
+            <span id="status-pill" class="status-pill">Idle</span>
+            <button id="eco-pill-btn" class="eco-pill" title="Toggle Eco 30 FPS mode (G)" aria-pressed="false">Eco</button>
+          </div>
+          <div class="sidebar-actions">
+            <button id="add-btn" class="btn-primary btn-block">+ Add Media</button>
+            <button id="theme-btn" class="btn-icon" title="Switch Dark / Light theme" aria-label="Switch theme">
+              <svg id="theme-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+              <svg id="theme-icon-moon" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Canvas -->
+      <div class="main-pane">
+        <div id="error-banner" class="error-banner hidden" role="status" aria-live="polite">
+          <div class="error-banner-body">
+            <span class="error-dot" aria-hidden="true"></span>
+            <span id="error-message" class="error-message"></span>
+          </div>
+          <div class="error-actions">
+            <button id="error-rescan-btn" class="btn-ghost btn-xs hidden" title="Re-check missing files">Re-check Drives</button>
+            <button id="error-dismiss-btn" class="btn-ghost btn-xs" title="Dismiss notice" aria-label="Dismiss notice">Dismiss</button>
+          </div>
+        </div>
+
+        <div id="missing-strip" class="missing-strip hidden">
+          <span id="missing-strip-text"></span>
+          <button id="missing-rescan-btn" class="btn-ghost btn-xs" title="Check if disconnected drives or moved files are back">Re-check Drives</button>
+        </div>
+
+        <div id="update-strip" class="update-strip hidden" role="status" aria-live="polite">
+          <span id="update-strip-text"></span>
+          <div class="error-actions">
+            <button id="update-strip-view" class="btn-primary btn-xs">View Update</button>
+            <button id="update-strip-skip" class="btn-ghost btn-xs">Skip</button>
+          </div>
+        </div>
+
+        <!-- Visual Desk / Active Preview Section -->
+        <section id="desk-stage" class="desk-stage">
+          <div class="desk-stage-head">
+            <div class="desk-stage-meta">
+              <div id="dock-thumb" class="dock-thumb hidden">
+                <img id="dock-thumb-img" class="hidden" alt="" />
+              </div>
+              <div>
+                <div id="dock-title" class="desk-title">No wallpaper active</div>
+                <div id="desk-hint" class="desk-sub">Select a screen or click any wallpaper below</div>
+              </div>
+            </div>
+
+            <div class="desk-controls">
+              <select id="monitor-select" class="select-compact hidden" title="Target display"></select>
+              <button id="sync-all-btn" class="ctrl-pill" type="button" title="Apply same wallpaper to all monitors">Sync All</button>
+              <div class="segmented-mini" title="Fit mode">
+                <button class="seg-btn fit-opt" data-fit="fill">Fill</button>
+                <button class="seg-btn fit-opt" data-fit="fit">Fit</button>
+                <button class="seg-btn fit-opt" data-fit="stretch">Stretch</button>
+              </div>
+              <button id="play-pause-btn" class="ctrl-pill" title="Pause / Resume (Space)">Pause</button>
+              <button id="mute-btn" class="ctrl-pill" title="Toggle Mute (M)">Muted</button>
+              <input id="volume-slider" class="slider" type="range" min="0" max="100" value="40" title="Volume" />
+              <button id="clear-btn" class="ctrl-pill ctrl-ghost" title="Stop live wallpaper">Stop</button>
+            </div>
+          </div>
+
+          <div id="monitor-strip" class="visual-desk" aria-label="Connected Displays"></div>
+        </section>
+
+        <!-- Library Toolbar -->
+        <div class="library-bar">
+          <div class="library-bar-left">
+            <span class="section-label">Collection</span>
+            <div class="filters" role="tablist">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="video">Live</button>
+              <button class="filter-btn" data-filter="static">Static</button>
+            </div>
+          </div>
+          <input
+            id="search-input"
+            class="search-input"
+            type="search"
+            placeholder="Search"
+            autocomplete="off"
+          />
+        </div>
+
+        <!-- Scrollable Gallery -->
+        <main class="content">
+          <div id="empty-state" class="empty-state hidden">
+            <div class="empty-card">
+              <img class="empty-crest" src="/logo.png" width="60" height="60" alt="Boom" />
+              <div class="empty-kicker">Boom Live Wallpaper Studio</div>
+              <h2 id="empty-headline">Motion &amp; Stillness for Your Desktop</h2>
+              <p id="empty-subcopy">Drop a live video or high-resolution still here, or browse your collection.</p>
+              <div class="empty-tags">
+                <span id="empty-engine-tag">Native Engine</span>
+                <span id="empty-power-tag">Auto-Pause</span>
+                <span>Zero Bloat</span>
+              </div>
+              <p class="empty-formats">MP4 · WebM · MKV · MOV · PNG · JPG · WebP</p>
+              <button id="empty-add-btn" class="btn-primary">Choose Wallpaper</button>
+            </div>
+          </div>
+
+          <div id="grid" class="grid"></div>
+        </main>
+      </div>
+    </div>
+
+    <div id="settings-modal" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>Settings</h3>
+          <button id="settings-close" class="btn-icon" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="settings-group">
+            <div class="settings-group-label">Appearance</div>
+            <div class="settings-card">
+              <div class="setting-row">
+                <div>
+                  <div class="setting-title">Theme</div>
+                  <div class="setting-desc">Switch between Dark and Light studio appearance</div>
+                </div>
+                <div class="segmented">
+                  <button class="seg-btn theme-opt" data-theme-opt="dark">Dark</button>
+                  <button class="seg-btn theme-opt" data-theme-opt="light">Light</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div class="settings-group-label">Performance &amp; Power</div>
+            <div class="settings-card">
+              <label id="setting-row-fullscreen" class="setting-row">
+                <div>
+                  <div class="setting-title">Auto-pause on fullscreen apps</div>
+                  <div id="fullscreen-desc" class="setting-desc">Pauses video playback when a game or fullscreen app is active</div>
+                </div>
+                <input type="checkbox" id="opt-fullscreen" class="toggle" />
+              </label>
+
+              <label id="setting-row-battery" class="setting-row">
+                <div>
+                  <div class="setting-title">Auto-pause on battery</div>
+                  <div id="battery-desc" class="setting-desc">Saves battery when unplugged or in Energy Saver</div>
+                </div>
+                <input type="checkbox" id="opt-battery" class="toggle" />
+              </label>
+
+              <label id="setting-row-eco" class="setting-row">
+                <div>
+                  <div class="setting-title">Eco frame cap (30 FPS)</div>
+                  <div id="eco-desc" class="setting-desc">Halves desktop composition wakeups for ultra-low CPU &amp; battery use</div>
+                </div>
+                <input type="checkbox" id="opt-eco" class="toggle" />
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div class="settings-group-label">Displays &amp; Startup</div>
+            <div class="settings-card">
+              <label id="setting-row-all-monitors" class="setting-row">
+                <div>
+                  <div class="setting-title">Sync wallpaper across all displays</div>
+                  <div id="all-monitors-desc" class="setting-desc">Turn off to assign wallpapers per monitor</div>
+                </div>
+                <input type="checkbox" id="opt-all-monitors" class="toggle" />
+              </label>
+
+              <label id="setting-row-startup" class="setting-row">
+                <div>
+                  <div id="startup-title" class="setting-title">Launch on startup</div>
+                  <div id="startup-desc" class="setting-desc">Starts Boom Live Wallpaper Studio minimized in the system tray</div>
+                </div>
+                <input type="checkbox" id="opt-startup" class="toggle" />
+              </label>
+
+              <label id="setting-row-start-min" class="setting-row">
+                <div>
+                  <div class="setting-title">Start minimized to tray</div>
+                  <div id="start-min-desc" class="setting-desc">Keep this window closed on launch</div>
+                </div>
+                <input type="checkbox" id="opt-start-min" class="toggle" />
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <div class="settings-group-label">Updates</div>
+            <div class="settings-card updates-panel">
+              <div class="updates-header">
+                <div>
+                  <div class="setting-title">Signed Releases</div>
+                  <div id="update-meta-line" class="setting-desc">Version · Installation mode</div>
+                </div>
+                <button id="update-check-btn" class="btn-ghost btn-xs">Check Now</button>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <div class="setting-title">Automatic check</div>
+                  <div class="setting-desc">Quietly checks stable signed releases</div>
+                </div>
+                <select id="opt-update-freq" class="select-setting">
+                  <option value="daily">Daily</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="manual">Manual only</option>
+                </select>
+              </div>
+
+              <div id="update-status-box" class="update-status-box">
+                <div id="update-status-text" class="update-status-text">Idle</div>
+                <div id="update-notes" class="update-notes hidden"></div>
+                <div id="update-progress-wrap" class="update-progress-wrap hidden">
+                  <div class="update-progress-track">
+                    <div id="update-progress-fill" class="update-progress-fill"></div>
+                  </div>
+                  <div id="update-progress-label" class="update-progress-label"></div>
+                </div>
+                <div id="update-actions" class="update-actions hidden">
+                  <button id="update-download-btn" class="btn-primary btn-xs hidden">Download</button>
+                  <button id="update-install-btn" class="btn-primary btn-xs hidden">Install &amp; Restart</button>
+                  <button id="update-cancel-btn" class="btn-ghost btn-xs hidden">Cancel</button>
+                  <button id="update-skip-btn" class="btn-ghost btn-xs hidden">Skip Version</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="setting-about" class="setting-note">
+            Boom Live Wallpaper Studio · Native Rust desktop wallpaper engine. Closing this window releases UI memory while your wallpaper stays active.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

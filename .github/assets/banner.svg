@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Boom Live Wallpaper Studio Banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="55%" stop-color="#111114"/>
+      <stop offset="100%" stop-color="#070709"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="22%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.10)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </radialGradient>
+    <linearGradient id="plane1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#a1a1aa"/>
+    </linearGradient>
+    <linearGradient id="plane2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#71717a"/>
+      <stop offset="100%" stop-color="#27272a"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#71717a"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#52525b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#glow)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="19.25" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+
+  <!-- Geometric Layered-Plane Boom Mark -->
+  <g transform="translate(150, 74)">
+    <rect x="0" y="0" width="172" height="172" rx="38" fill="#0d0d10" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+    <path d="M72 44 L126 30 Q136 28 136 39 L136 122 Q136 131 127 134 L72 148 Z" fill="url(#plane2)" opacity="0.82"/>
+    <path d="M48 36 L104 54 Q114 57 114 68 L114 128 Q114 139 104 142 L48 156 Z" fill="url(#plane1)"/>
+    <ellipse cx="88" cy="96" rx="70" ry="22" transform="rotate(-24 88 96)" fill="none" stroke="url(#ring)" stroke-width="5"/>
+  </g>
+
+  <!-- Title & Tagline -->
+  <text x="368" y="148" fill="#f4f4f5" font-family="'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif" font-size="62" font-weight="600" letter-spacing="-1.5">Boom Studio</text>
+  <text x="371" y="192" fill="#a1a1aa" font-family="'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="400">Ultra-lightweight multi-monitor live wallpaper engine</text>
+
+  <!-- Minimal Spec Pills -->
+  <g transform="translate(371, 218)" font-family="'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="500">
+    <rect x="0" y="0" width="118" height="30" rx="15" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)"/>
+    <text x="59" y="20" text-anchor="middle" fill="#e4e4e7">Pure Rust · 1.8 MB</text>
+
+    <rect x="130" y="0" width="142" height="30" rx="15" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)"/>
+    <text x="201" y="20" text-anchor="middle" fill="#e4e4e7">DirectComposition</text>
+
+    <rect x="284" y="0" width="128" height="30" rx="15" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)"/>
+    <text x="348" y="20" text-anchor="middle" fill="#e4e4e7">Wide Codec Previews</text>
+
+    <rect x="424" y="0" width="114" height="30" rx="15" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)"/>
+    <text x="481" y="20" text-anchor="middle" fill="#e4e4e7">Zero UI Bloat</text>
+  </g>
+</svg>

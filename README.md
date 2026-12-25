@@ -4,19 +4,19 @@
 
 <p align="center">
   <a href="https://github.com/Bas1cVisuals/Boom-Studio/actions/workflows/ci.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/Bas1cVisuals/Boom-Studio/ci.yml?branch=main&style=for-the-badge&label=CI&color=27272a&labelColor=09090b" alt="CI Status" />
+    <img src="https://img.shields.io/github/actions/workflow/status/Bas1cVisuals/Boom-Studio/ci.yml?branch=main&style=for-the-badge&label=CI&color=22c55e&labelColor=18181b" alt="CI Status" />
   </a>
   <a href="https://github.com/Bas1cVisuals/Boom-Studio/releases/latest">
-    <img src="https://img.shields.io/github/v/release/Bas1cVisuals/Boom-Studio?style=for-the-badge&label=Release&color=e4e4e7&labelColor=09090b" alt="Latest Release" />
+    <img src="https://img.shields.io/github/v/release/Bas1cVisuals/Boom-Studio?style=for-the-badge&label=Release&color=e4e4e7&labelColor=18181b" alt="Latest Release" />
   </a>
   <a href="https://github.com/Bas1cVisuals/Boom-Studio/releases">
-    <img src="https://img.shields.io/github/downloads/Bas1cVisuals/Boom-Studio/total?style=for-the-badge&label=Downloads&color=a1a1aa&labelColor=09090b" alt="Total Downloads" />
+    <img src="https://img.shields.io/github/downloads/Bas1cVisuals/Boom-Studio/total?style=for-the-badge&label=Downloads&color=d4d4d8&labelColor=18181b" alt="Total Downloads" />
   </a>
   <a href="https://github.com/Bas1cVisuals/Boom-Studio/stargazers">
-    <img src="https://img.shields.io/github/stars/Bas1cVisuals/Boom-Studio?style=for-the-badge&label=Stars&color=f4f4f5&labelColor=09090b" alt="GitHub Stars" />
+    <img src="https://img.shields.io/github/stars/Bas1cVisuals/Boom-Studio?style=for-the-badge&label=Stars&color=f4f4f5&labelColor=18181b" alt="GitHub Stars" />
   </a>
   <a href="LICENSE">
-    <img src="https://img.shields.io/github/license/Bas1cVisuals/Boom-Studio?style=for-the-badge&color=52525b&labelColor=09090b" alt="License" />
+    <img src="https://img.shields.io/github/license/Bas1cVisuals/Boom-Studio?style=for-the-badge&label=License&color=f4f4f5&labelColor=18181b" alt="License" />
   </a>
 </p>
 
@@ -187,4 +187,9 @@ cargo build --release
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Released under the [**MIT License**](LICENSE) — free to use, modify, and share.
+
+| Allowed | Condition |
+| :--- | :--- |
+| Commercial & personal use | Keep the copyright notice |
+| Modify & distribute | Provided as-is, without warranty |

@@ -9,54 +9,140 @@
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-f4f4f5?style=for-the-badge&labelColor=09090b" alt="MIT License" />
   </a>
-  <img src="https://img.shields.io/badge/Rust-1.8%20MB-e4e4e7?style=for-the-badge&labelColor=09090b" alt="Rust Native 1.8 MB" />
-  <img src="https://img.shields.io/badge/Arch-x86__64%20%7C%20ARM64-a1a1aa?style=for-the-badge&labelColor=09090b" alt="Architectures" />
+  <img src="https://img.shields.io/badge/Engine-Pure%20Rust%20%281.8%20MB%29-e4e4e7?style=for-the-badge&labelColor=09090b" alt="Pure Rust 1.8 MB" />
+  <img src="https://img.shields.io/badge/UI-On--Demand%20WebView2-a1a1aa?style=for-the-badge&labelColor=09090b" alt="On-Demand WebView2" />
 </p>
 
 <p align="center">
-  <strong>A fast, reliable, ultra-lightweight multi-monitor live &amp; static wallpaper engine.</strong><br/>
-  Pure Rust with DirectComposition hardware playback, a Minimal Studio + Visual Desk UI, and zero persistent WebView bloat.
+  <strong>A fast, minimal, multi-monitor live &amp; static wallpaper engine for Windows (with Linux &amp; macOS support).</strong><br/>
+  Built with a <strong>100% native Rust playback engine</strong> and an <strong>on-demand WebView2 studio UI</strong> that unloads completely when closed to the system tray.
 </p>
 
 ---
 
-## Features
+## Why Boom Studio Exists (How It Started)
 
-- **Minimal Studio + Visual Desk UI** — Slim monochrome sidebar, proportional live-preview monitor bezels (`Library` & `Screens` views), borderless `16:9` gallery, and smooth GPU-only `transform`/`opacity` animations (`prefers-reduced-motion` supported).
-- **Zero Background UI Bloat** — Window hides instantaneously on close and destroys the WebView2 instance, keeping only the native playback & tray engine running.
-- **Flash-Free Launch** — Window stays hidden until WebView2 paints its first state frame, matching your Dark/Light canvas color with zero flicker.
-- **Wide-Codec Media Previews** — 3-tier `480×270` atomic JPEG thumbnail pipeline:
-  1. **Windows Media Foundation** with video processing & hardware transforms (H.264, HEVC/H.265, VP8/VP9, AV1, WMV, MOV, WebM).
-  2. **Pure-Rust `NV12` → `RGBA`** software conversion fallback.
-  3. **Optional system `ffmpeg` fallback** on `PATH` (never bundled) for MKV, ProRes, 10-bit codecs, FLV, and animated WebP/GIF.
-- **Smart Auto-Pause & Gamer Shortcuts** — Auto-pause on fullscreen apps/games, battery/Energy Saver, session lock, and sleep/wake.
-  - **`Space`** — Pause / Resume
-  - **`M`** — Mute / Unmute
-  - **`G`** — Eco 30 FPS cap
-  - **`Ctrl+F`** — Search
-- **Smart Memory Trimming** — Automatically trims working set memory after thumbnail generation, wallpaper switching, removals, stopping live playback, and closing to the tray.
-- **Redesigned Settings** — Clean grouped cards (`Appearance`, `Performance & Power`, `Displays & Startup`, `Updates`) with custom pill toggle switches.
-- **Signed Updater Architecture** — Built-in Ed25519 manifest signature + SHA-256 asset verification ready for production release keys.
+Windows still doesn't include built-in live video wallpaper support, and most third-party alternatives feel heavy: they bundle an entire browser (150 MB+ downloads), keep Chromium processes running 24/7, or compete with games for GPU time.
+
+**Boom Live Wallpaper Studio** started as a simple idea:
+
+> *What if a wallpaper engine behaved like a disciplined native utility — quiet while you work, invisible while you game, sharp on multiple monitors, and genuinely enjoyable to open?*
+
+The result is a **1.8 MB** standalone app with a clean monochrome **Minimal Studio + Visual Desk** interface that stays out of your way the moment you close it.
 
 ---
 
-## Build from Source
+## How It Works (Honest Architecture)
 
-### Windows (`x64` & `ARM64`)
-Requires the Rust toolchain, MSVC Build Tools, and Windows 10/11 SDK:
+Boom splits the app into **two lightweight layers** so you get both native performance *and* a crisp modern UI:
 
-```powershell
-# Build x64 release
-.\build.ps1 -Arch x64
+```mermaid
+flowchart LR
+    subgraph Engine ["Always-On Native Rust Engine (~1.8 MB)"]
+        MF["Media Foundation + D3D11 + DirectComposition"]
+        Tray["System Tray, Hot-Plug & Auto-Pause Watcher"]
+        Thumb["3-Tier Wide-Codec Thumbnail Pipeline"]
+        Upd["Signed Ed25519 / SHA-256 Updater"]
+    end
 
-# Cross-compile ARM64
-rustup target add aarch64-pc-windows-msvc
-.\build.ps1 -Arch arm64
+    subgraph UI ["On-Demand Studio UI (Closed = Destroyed)"]
+        WV["OS WebView2 (via wry) — HTML / CSS / JS"]
+    end
+
+    WV <-->|"Strict origin-checked IPC"| Engine
 ```
+
+1. **The Engine (Pure Rust — always runs while your wallpaper is active):**
+   - Renders live videos on Windows using **Direct3D 11 + DirectComposition + Media Foundation** (supporting both classic `WorkerW` and **Windows 11 24H2+ `Progman`** desktop layering).
+   - Applies static wallpapers natively (`IDesktopWallpaper` on Windows) with **0% GPU** and **zero idle timers**.
+   - Watches for fullscreen apps/games, battery/Energy Saver, session lock (`Win+L`), sleep/wake, Explorer restarts (`TaskbarCreated`), and monitor hot-plugs.
+2. **The Studio UI (On-Demand WebView2 via `wry` — zero Electron, zero bundled browser):**
+   - Uses the **WebView2 runtime already built into Windows 11/10** (WebKitGTK on Linux, WKWebView on macOS) — that's why the executable is **~1.8 MB** instead of 150 MB+.
+   - **Created only when you open the window.** The instant you click **X**, the window hides immediately for 0 ms perceived close latency, **destroys the WebView2 instance**, and trims working-set memory so no browser UI sits in RAM while you work or game.
+
+---
+
+## Why People Should Use Boom Studio
+
+| What Matters | Typical Heavy Wallpaper Apps | Boom Live Wallpaper Studio |
+| :--- | :--- | :--- |
+| **Installer / Binary Size** | 100 – 400+ MB (bundled browser) | **~1.8 MB** native Rust binary |
+| **UI RAM While Closed to Tray** | Persistent browser process 24/7 | **Destroyed on close** + auto `trim_memory()` |
+| **Static Wallpaper Usage** | Often still keeps engine awake | **0% GPU**, zero idle timers |
+| **Multi-Monitor Control** | Nested dropdowns & menus | **Visual Desk** with scaled monitor previews |
+| **Video Preview Reliability** | Fails silently on uncommon codecs | **3-tier pipeline** (MF + NV12 + optional `ffmpeg`) |
+| **Launch Feel** | White/black blank flash on open | **Flash-free reveal** (hidden until painted) |
+| **Updates Security** | Plain downloads | **Ed25519 signature + SHA-256** verification |
+
+---
+
+## Key Features
+
+### Minimal Studio + Visual Desk UI
+- **Slim Monochrome Sidebar** — Clean navigation (`Library`, `Screens`, `Settings`), pulsing live status dot, 1-click **Eco** toggle, and Dark / Light theme switch.
+- **Visual Desk** — Proportional preview bezels for every connected monitor (`2560×1600`, `1920×1080`, etc.) showing your actual assigned wallpaper thumbnails inside each screen. Compact in **Library**, expanded in **Screens**.
+- **Sync All or Per-Monitor** — Click any monitor bezel to target that display individually, or toggle **Sync All** in one click.
+- **Borderless Gallery & Smooth Motion** — Clean `16:9` cards with hover-only actions and GPU-only `transform`/`opacity` animations (`prefers-reduced-motion` supported).
+- **Redesigned Settings** — Grouped cards (`Appearance`, `Performance & Power`, `Displays & Startup`, `Updates`) with custom pill toggle switches.
+
+### Wide-Codec Media Previews (Zero Bloat)
+Generates crisp `480×270` cached JPEG previews atomically using a 3-tier fallback chain:
+1. **Windows Media Foundation** with `MF_SOURCE_READER_ENABLE_VIDEO_PROCESSING` + `MF_READWRITE_ENABLE_HARDWARE_TRANSFORMS` (H.264, HEVC/H.265, VP8/VP9, AV1, WMV, MOV, WebM).
+2. **Pure-Rust `NV12` → `RGBA`** conversion fallback for decoders that don't negotiate RGB32 directly.
+3. **Optional system `ffmpeg` fallback** (if installed on your `PATH` — never bundled) for MKV, ProRes, 10-bit codecs, FLV, and animated WebP/GIF.
+
+### Smart Auto-Pause & Memory Discipline
+- Automatically pauses live playback when a **fullscreen app or game** is active, when on **battery / Energy Saver**, when **locked (`Win+L`)**, or during **sleep/suspend**.
+- Optional **Eco Mode (30 FPS cap)** halves desktop composition wakeups for laptops.
+- Automatically trims working-set memory after thumbnail generation completes, after switching/removing active wallpapers, on **Stop**, and on **Close to Tray**.
+
+### Keyboard Shortcuts
+| Shortcut | Action |
+| :--- | :--- |
+| **`Space`** | Pause / Resume live wallpaper |
+| **`M`** | Mute / Unmute audio |
+| **`G`** | Toggle Eco (30 FPS) mode |
+| **`Ctrl+F`** / **`⌘F`** | Focus search |
+| **`Esc`** | Close Settings / clear search |
+
+---
+
+## Platform Support
+
+| Feature | Windows (`x64` / `ARM64`) | Linux (`x64` / `ARM64`) | macOS (`ARM64`) |
+| :--- | :---: | :---: | :---: |
+| **Static Wallpapers** (`PNG`, `JPG`, `WebP`, `BMP`) | Native `IDesktopWallpaper` | `gsettings`, `plasma`, `swww`, `swaybg`, `feh` | Native `osascript` |
+| **Live Video** (`MP4`, `WebM`, `MKV`, `MOV`, `WMV`, `AVI`) | D3D11 + DirectComposition + MF | `mpvpaper` (Wayland) / `mpv` (X11) | Planned |
+| **Multi-Monitor Visual Desk** | Yes (per-monitor + Sync All) | Display-wide | Display-wide |
+| **Auto-Pause on Battery** | `GetSystemPowerStatus` | `/sys/class/power_supply` | `pmset -g batt` |
+| **Auto-Pause on Fullscreen / Lock** | Native Win32 + WTS | — | — |
+| **System Tray & Autostart** | `Shell_NotifyIconW` + Registry | XDG `.desktop` autostart | — |
+
+---
+
+## Getting Started (Beginner-Friendly)
+
+### Run from Source (Windows)
+1. Install [Rust](https://rustup.rs/) and **Visual Studio Build Tools** (*Desktop development with C++*).
+2. Clone the repository:
+   ```powershell
+   git clone https://github.com/Bas1cVisuals/Boom-Studio.git
+   cd Boom-Studio
+   ```
+3. Build the optimized release executable:
+   ```powershell
+   .\build.ps1 -Arch x64
+   ```
+4. Launch `target\x86_64-pc-windows-msvc\release\boom-studio.exe` — drag and drop any `.mp4`, `.webm`, `.mkv`, `.mov`, `.png`, `.jpg`, or `.webp` file straight into the window!
+
+*(On Windows ARM64 laptops: `rustup target add aarch64-pc-windows-msvc` then `.\build.ps1 -Arch arm64`.)*
 
 ### Linux (`x86_64` & `ARM64`)
 ```bash
 sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libxdo-dev
+# Optional for live video & thumbnails:
+# sudo apt-get install -y mpv wlr-randr swaybg ffmpegthumbnailer
+
 cargo build --release
 ```
 
@@ -64,6 +150,15 @@ cargo build --release
 ```bash
 cargo build --release
 ```
+
+---
+
+## Quick FAQ
+
+- **Does Boom Studio use Electron?** No. It is a native Rust binary (~1.8 MB). It uses the OS's built-in WebView2 only while the Studio window is open, and destroys it when closed to the tray.
+- **Why does memory look higher while a 4K live video plays?** A single uncompressed 4K frame is ~33 MB in memory. Media Foundation's decode queue plus dual-monitor swapchains hold active frames while playing; pausing, using static wallpapers, or closing the Studio window trims memory immediately.
+- **Does it affect gaming FPS?** Enable **Auto-pause on fullscreen apps** (on by default) so live playback pauses automatically while you game.
+- **Do I need FFmpeg?** No. Windows Media Foundation handles common formats out of the box; if you happen to have `ffmpeg` installed on `PATH`, Boom quietly uses it as a fallback for exotic preview codecs.
 
 ---
 

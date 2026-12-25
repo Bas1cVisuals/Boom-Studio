@@ -38,10 +38,7 @@ pub fn is_public_routable_ip(ip: IpAddr) -> bool {
             }
             // Reject documentation prefix 2001:db8::/32
             let segs = v6.segments();
-            if segs[0] == 0x2001 && segs[1] == 0x0db8 {
-                return false;
-            }
-            true
+            !(segs[0] == 0x2001 && segs[1] == 0x0db8)
         }
     }
 }

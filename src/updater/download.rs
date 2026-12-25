@@ -13,7 +13,7 @@ pub const MAX_REDIRECTS: usize = 5;
 pub const CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
 pub const READ_TIMEOUT: Duration = Duration::from_secs(30);
 
-const REPO_RELEASE_PREFIX: &str = "/Bas1cVisuals/AuraPaper/releases/";
+const REPO_RELEASE_PREFIX: &str = "/Bas1cVisuals/Boom-Studio/releases/";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum EndpointRole {
@@ -127,7 +127,7 @@ pub fn validate_release_url(
 
     if host_lower == "github.com" {
         if !path_only.starts_with(REPO_RELEASE_PREFIX) {
-            return Err("GitHub URL does not point to AuraPaper releases".to_string());
+            return Err("GitHub URL does not point to Boom Studio releases".to_string());
         }
         return Ok(());
     }
@@ -210,7 +210,7 @@ fn get_following_validated_redirects(url: &str, role: EndpointRole) -> Result<Re
             .get(&current)
             .set(
                 "User-Agent",
-                concat!("AuraPaper/", env!("CARGO_PKG_VERSION")),
+                concat!("BoomStudio/", env!("CARGO_PKG_VERSION")),
             )
             .call()
             .map_err(|e| format!("Network request failed: {e}"))?;
@@ -361,7 +361,7 @@ mod tests {
     #[test]
     fn rejects_non_https_disallowed_hosts_literal_ips_and_bad_redirects() {
         assert!(validate_release_url(
-            "https://github.com/Bas1cVisuals/AuraPaper/releases/latest/download/latest.json",
+            "https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/latest.json",
             EndpointRole::Manifest,
             false
         )
@@ -369,7 +369,7 @@ mod tests {
 
         // Must be HTTPS
         assert!(validate_release_url(
-            "http://github.com/Bas1cVisuals/AuraPaper/releases/latest/download/latest.json",
+            "http://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/latest.json",
             EndpointRole::Manifest,
             false
         )
@@ -389,13 +389,13 @@ mod tests {
                 .is_err()
         );
         assert!(validate_release_url(
-            "https://github.com@evil.com/Bas1cVisuals/AuraPaper/releases/",
+            "https://github.com@evil.com/Bas1cVisuals/Boom-Studio/releases/",
             EndpointRole::Manifest,
             false
         )
         .is_err());
         assert!(validate_release_url(
-            "https://github.com:8443/Bas1cVisuals/AuraPaper/releases/",
+            "https://github.com:8443/Bas1cVisuals/Boom-Studio/releases/",
             EndpointRole::Manifest,
             false
         )
@@ -409,7 +409,7 @@ mod tests {
         );
 
         // Approved GitHub CDN redirect is allowed; downgrade or arbitrary CDN redirect is blocked
-        let init = "https://github.com/Bas1cVisuals/AuraPaper/releases/download/v0.2.1/app.exe";
+        let init = "https://github.com/Bas1cVisuals/Boom-Studio/releases/download/v1.0.0/app.exe";
         assert!(resolve_redirect_url(
             init,
             "https://objects.githubusercontent.com/github-production-release-asset-123/app.exe",

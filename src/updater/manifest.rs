@@ -159,12 +159,12 @@ mod tests {
               "release_notes": "Stability fixes",
               "assets": {{
                 "windows-x86_64-installer": {{
-                  "url": "https://github.com/Bas1cVisuals/AuraPaper/releases/download/v{version}/AuraPaper-Setup-x86_64.exe",
+                  "url": "https://github.com/Bas1cVisuals/Boom-Studio/releases/download/v{version}/BoomStudio-Setup-x86_64.exe",
                   "sha256": "{sha}",
                   "size": 1240000
                 }},
                 "windows-x86_64-portable": {{
-                  "url": "https://github.com/Bas1cVisuals/AuraPaper/releases/download/v{version}/aurapaper-windows-x86_64.exe",
+                  "url": "https://github.com/Bas1cVisuals/Boom-Studio/releases/download/v{version}/Boom-Studio-windows-x86_64.exe",
                   "sha256": "{sha}",
                   "size": 1240000
                 }}

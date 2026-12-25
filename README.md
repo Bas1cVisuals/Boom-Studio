@@ -6,11 +6,18 @@
   <a href="https://github.com/Bas1cVisuals/Boom-Studio/actions/workflows/ci.yml">
     <img src="https://img.shields.io/github/actions/workflow/status/Bas1cVisuals/Boom-Studio/ci.yml?branch=main&style=for-the-badge&label=CI&color=27272a&labelColor=09090b" alt="CI Status" />
   </a>
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-f4f4f5?style=for-the-badge&labelColor=09090b" alt="MIT License" />
+  <a href="https://github.com/Bas1cVisuals/Boom-Studio/releases/latest">
+    <img src="https://img.shields.io/github/v/release/Bas1cVisuals/Boom-Studio?style=for-the-badge&label=Release&color=e4e4e7&labelColor=09090b" alt="Latest Release" />
   </a>
-  <img src="https://img.shields.io/badge/Engine-Pure%20Rust%20%281.8%20MB%29-e4e4e7?style=for-the-badge&labelColor=09090b" alt="Pure Rust 1.8 MB" />
-  <img src="https://img.shields.io/badge/UI-On--Demand%20WebView2-a1a1aa?style=for-the-badge&labelColor=09090b" alt="On-Demand WebView2" />
+  <a href="https://github.com/Bas1cVisuals/Boom-Studio/releases">
+    <img src="https://img.shields.io/github/downloads/Bas1cVisuals/Boom-Studio/total?style=for-the-badge&label=Downloads&color=a1a1aa&labelColor=09090b" alt="Total Downloads" />
+  </a>
+  <a href="https://github.com/Bas1cVisuals/Boom-Studio/stargazers">
+    <img src="https://img.shields.io/github/stars/Bas1cVisuals/Boom-Studio?style=for-the-badge&label=Stars&color=f4f4f5&labelColor=09090b" alt="GitHub Stars" />
+  </a>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/github/license/Bas1cVisuals/Boom-Studio?style=for-the-badge&color=52525b&labelColor=09090b" alt="License" />
+  </a>
 </p>
 
 <p align="center">
@@ -22,15 +29,15 @@
 
 ## Download & Install
 
-No coding or build tools needed — grab the installer for your device from the [**v1.0.0 Releases page**](https://github.com/Bas1cVisuals/Boom-Studio/releases/tag/v1.0.0):
+No coding or build tools needed — grab the installer for your device from the [**Latest Releases page**](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest):
 
 | Platform | Architecture | Recommended Installer | Portable Binary |
 | :--- | :--- | :--- | :--- |
-| **Windows 10 / 11** | `x86_64` *(Most PCs)* | [**`BoomStudio-Setup-x86_64.exe`**](https://github.com/Bas1cVisuals/Boom-Studio/releases/download/v1.0.0/BoomStudio-Setup-x86_64.exe) | [`Boom-Studio-windows-x86_64.exe`](https://github.com/Bas1cVisuals/Boom-Studio/releases/download/v1.0.0/Boom-Studio-windows-x86_64.exe) |
-| **Windows 11 on ARM** | `ARM64` *(Snapdragon X)* | [**`BoomStudio-Setup-arm64.exe`**](https://github.com/Bas1cVisuals/Boom-Studio/releases/download/v1.0.0/BoomStudio-Setup-arm64.exe) | [`Boom-Studio-windows-arm64.exe`](https://github.com/Bas1cVisuals/Boom-Studio/releases/download/v1.0.0/Boom-Studio-windows-arm64.exe) |
-| **Ubuntu / Debian** | `x86_64` | [**`boom-studio_1.0.0_amd64.deb`**](https://github.com/Bas1cVisuals/Boom-Studio/releases/download/v1.0.0/boom-studio_1.0.0_amd64.deb) | [`boom-studio-linux-x86_64.tar.gz`](https://github.com/Bas1cVisuals/Boom-Studio/releases/download/v1.0.0/boom-studio-linux-x86_64.tar.gz) |
-| **Linux ARM64 / Raspberry Pi** | `ARM64` | [**`boom-studio_1.0.0_arm64.deb`**](https://github.com/Bas1cVisuals/Boom-Studio/releases/download/v1.0.0/boom-studio_1.0.0_arm64.deb) | [`boom-studio-linux-arm64.tar.gz`](https://github.com/Bas1cVisuals/Boom-Studio/releases/download/v1.0.0/boom-studio-linux-arm64.tar.gz) |
-| **macOS** | `ARM64` *(Apple Silicon)* | [**`BoomStudio-macOS-arm64.dmg`**](https://github.com/Bas1cVisuals/Boom-Studio/releases/download/v1.0.0/BoomStudio-macOS-arm64.dmg) | [`boom-studio-macos-arm64.tar.gz`](https://github.com/Bas1cVisuals/Boom-Studio/releases/download/v1.0.0/boom-studio-macos-arm64.tar.gz) |
+| **Windows 10 / 11** | `x86_64` *(Most PCs)* | [**`BoomStudio-Setup-x86_64.exe`**](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/BoomStudio-Setup-x86_64.exe) | [`Boom-Studio-windows-x86_64.exe`](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/Boom-Studio-windows-x86_64.exe) |
+| **Windows 11 on ARM** | `ARM64` *(Snapdragon X)* | [**`BoomStudio-Setup-arm64.exe`**](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/BoomStudio-Setup-arm64.exe) | [`Boom-Studio-windows-arm64.exe`](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/Boom-Studio-windows-arm64.exe) |
+| **Ubuntu / Debian** | `x86_64` | [**`boom-studio_1.0.0_amd64.deb`**](https://github.com/Bas1cVisuals/Boom-Studio/releases/download/v1.0.0/boom-studio_1.0.0_amd64.deb) | [`boom-studio-linux-x86_64.tar.gz`](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/boom-studio-linux-x86_64.tar.gz) |
+| **Linux ARM64 / Raspberry Pi** | `ARM64` | [**`boom-studio_1.0.0_arm64.deb`**](https://github.com/Bas1cVisuals/Boom-Studio/releases/download/v1.0.0/boom-studio_1.0.0_arm64.deb) | [`boom-studio-linux-arm64.tar.gz`](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/boom-studio-linux-arm64.tar.gz) |
+| **macOS** | `ARM64` *(Apple Silicon)* | [**`BoomStudio-macOS-arm64.dmg`**](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/BoomStudio-macOS-arm64.dmg) | [`boom-studio-macos-arm64.tar.gz`](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/boom-studio-macos-arm64.tar.gz) |
 
 > **Windows SmartScreen:** Because the app is brand-new and unsigned, Windows may show *"Windows protected your PC"* — click **More info → Run anyway**.
 

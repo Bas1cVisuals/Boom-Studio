@@ -1,0 +1,228 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-pc-windows-msvc
+      - run: cargo build --release --target x86_64-pc-windows-msvc
+      - run: cargo build --release --target aarch64-pc-windows-msvc
+      - name: Build Windows Setup installers (Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          $ver = "${{ github.ref_name }}".TrimStart('v')
+          $repoRoot = (Get-Location).Path
+          Copy-Item target\x86_64-pc-windows-msvc\release\boom-studio.exe Boom-Studio-windows-x86_64.exe
+          Copy-Item target\aarch64-pc-windows-msvc\release\boom-studio.exe Boom-Studio-windows-arm64.exe
+          & $iscc "/DAppVersion=$ver" "/DArchName=x86_64" "/DSourceExe=$repoRoot\Boom-Studio-windows-x86_64.exe" "/DOutputName=BoomStudio-Setup-x86_64" ".github\installer\boom-studio.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $iscc "/DAppVersion=$ver" "/DArchName=arm64" "/DSourceExe=$repoRoot\Boom-Studio-windows-arm64.exe" "/DOutputName=BoomStudio-Setup-arm64" ".github\installer\boom-studio.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Move-Item ".github\installer\BoomStudio-Setup-*.exe" .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-binaries
+          path: |
+            BoomStudio-Setup-x86_64.exe
+            BoomStudio-Setup-arm64.exe
+            Boom-Studio-windows-x86_64.exe
+            Boom-Studio-windows-arm64.exe
+
+  build-linux-x64:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install GTK / WebKitGTK dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libxdo-dev
+      - run: cargo build --release
+      - name: Package tar.gz and .deb
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          tar -czf boom-studio-linux-x86_64.tar.gz -C target/release boom-studio
+          PKG="deb-pkg"
+          mkdir -p "$PKG/DEBIAN" "$PKG/usr/bin" "$PKG/usr/share/applications" "$PKG/usr/share/icons/hicolor/128x128/apps"
+          cp target/release/boom-studio "$PKG/usr/bin/boom-studio"
+          chmod 755 "$PKG/usr/bin/boom-studio"
+          cp src/ui/logo.png "$PKG/usr/share/icons/hicolor/128x128/apps/boom-studio.png"
+          cat << EOF > "$PKG/usr/share/applications/boom-studio.desktop"
+          [Desktop Entry]
+          Type=Application
+          Name=Boom Live Wallpaper Studio
+          Comment=Ultra-lightweight multi-monitor live & static wallpaper engine
+          Exec=boom-studio
+          Icon=boom-studio
+          Categories=Utility;Graphics;
+          Terminal=false
+          EOF
+          cat << EOF > "$PKG/DEBIAN/control"
+          Package: boom-studio
+          Version: ${VER}
+          Section: utils
+          Priority: optional
+          Architecture: amd64
+          Depends: libwebkit2gtk-4.1-0, libgtk-3-0
+          Recommends: mpv, ffmpegthumbnailer
+          Maintainer: Boom Studio <https://github.com/Bas1cVisuals/Boom-Studio>
+          Description: Ultra-lightweight multi-monitor live and static wallpaper engine
+          EOF
+          dpkg-deb --build "$PKG" "boom-studio_${VER}_amd64.deb"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-x64-binary
+          path: |
+            boom-studio-linux-x86_64.tar.gz
+            boom-studio_*_amd64.deb
+
+  build-linux-arm64:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install GTK / WebKitGTK dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libxdo-dev
+      - run: cargo build --release
+      - name: Package tar.gz and .deb
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          tar -czf boom-studio-linux-arm64.tar.gz -C target/release boom-studio
+          PKG="deb-pkg"
+          mkdir -p "$PKG/DEBIAN" "$PKG/usr/bin" "$PKG/usr/share/applications" "$PKG/usr/share/icons/hicolor/128x128/apps"
+          cp target/release/boom-studio "$PKG/usr/bin/boom-studio"
+          chmod 755 "$PKG/usr/bin/boom-studio"
+          cp src/ui/logo.png "$PKG/usr/share/icons/hicolor/128x128/apps/boom-studio.png"
+          cat << EOF > "$PKG/usr/share/applications/boom-studio.desktop"
+          [Desktop Entry]
+          Type=Application
+          Name=Boom Live Wallpaper Studio
+          Comment=Ultra-lightweight multi-monitor live & static wallpaper engine
+          Exec=boom-studio
+          Icon=boom-studio
+          Categories=Utility;Graphics;
+          Terminal=false
+          EOF
+          cat << EOF > "$PKG/DEBIAN/control"
+          Package: boom-studio
+          Version: ${VER}
+          Section: utils
+          Priority: optional
+          Architecture: arm64
+          Depends: libwebkit2gtk-4.1-0, libgtk-3-0
+          Recommends: mpv, ffmpegthumbnailer
+          Maintainer: Boom Studio <https://github.com/Bas1cVisuals/Boom-Studio>
+          Description: Ultra-lightweight multi-monitor live and static wallpaper engine
+          EOF
+          dpkg-deb --build "$PKG" "boom-studio_${VER}_arm64.deb"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-arm64-binary
+          path: |
+            boom-studio-linux-arm64.tar.gz
+            boom-studio_*_arm64.deb
+
+  build-macos-arm64:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release
+      - name: Package .app inside .dmg and tar.gz
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          tar -czf boom-studio-macos-arm64.tar.gz -C target/release boom-studio
+          APP="dmg-root/Boom Studio.app"
+          mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+          cp target/release/boom-studio "$APP/Contents/MacOS/boom-studio"
+          chmod +x "$APP/Contents/MacOS/boom-studio"
+          cat << EOF > "$APP/Contents/Info.plist"
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleName</key>
+            <string>Boom Studio</string>
+            <key>CFBundleDisplayName</key>
+            <string>Boom Studio</string>
+            <key>CFBundleIdentifier</key>
+            <string>com.boomstudio.app</string>
+            <key>CFBundleVersion</key>
+            <string>${VER}</string>
+            <key>CFBundleShortVersionString</key>
+            <string>${VER}</string>
+            <key>CFBundleExecutable</key>
+            <string>boom-studio</string>
+            <key>CFBundlePackageType</key>
+            <string>APPL</string>
+            <key>NSHighResolutionCapable</key>
+            <true/>
+          </dict>
+          </plist>
+          EOF
+          ln -s /Applications dmg-root/Applications
+          hdiutil create -volname "Boom Studio" -srcfolder dmg-root -ov -format UDZO "BoomStudio-macOS-arm64.dmg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-arm64-binary
+          path: |
+            BoomStudio-macOS-arm64.dmg
+            boom-studio-macos-arm64.tar.gz
+
+  publish:
+    needs: [build-windows, build-linux-x64, build-linux-arm64, build-macos-arm64]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Generate release notes
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          cat << EOF > release-body.md
+          ## Boom Live Wallpaper Studio ${GITHUB_REF_NAME}
+
+          **Boom Studio** is an ultra-lightweight, multi-monitor **live & static wallpaper engine** with a pure Rust playback engine (\`~1.8 MB\`) and an on-demand OS WebView2 studio UI that unloads completely when closed to the system tray.
+
+          ### Download & Install (Recommended)
+          | Platform | Architecture | Installer | Portable |
+          | :--- | :--- | :--- | :--- |
+          | **Windows 10 / 11** | \`x86_64\` (Most PCs) | \`BoomStudio-Setup-x86_64.exe\` | \`Boom-Studio-windows-x86_64.exe\` |
+          | **Windows 11 on ARM** | \`ARM64\` (Snapdragon X) | \`BoomStudio-Setup-arm64.exe\` | \`Boom-Studio-windows-arm64.exe\` |
+          | **Ubuntu / Debian / Raspberry Pi OS** | \`x86_64\` | \`boom-studio_${VER}_amd64.deb\` | \`boom-studio-linux-x86_64.tar.gz\` |
+          | **Ubuntu / Debian / Raspberry Pi OS** | \`ARM64\` | \`boom-studio_${VER}_arm64.deb\` | \`boom-studio-linux-arm64.tar.gz\` |
+          | **macOS** | \`ARM64\` (Apple Silicon) | \`BoomStudio-macOS-arm64.dmg\` | \`boom-studio-macos-arm64.tar.gz\` |
+
+          ### Highlights
+          - **Minimal Studio + Visual Desk UI** — Slim monochrome sidebar, proportional dual/multi-monitor preview bezels, borderless \`16:9\` gallery, and smooth GPU-only animations.
+          - **Wide-Codec Media Previews** — 3-tier \`480×270\` preview pipeline (Media Foundation + \`NV12\` + optional system \`ffmpeg\` fallback).
+          - **Smart Auto-Pause & Memory Discipline** — Pauses on fullscreen apps/games, battery, lock, and sleep; trims working set memory on close, stop, switch, and thumbnail completion.
+          - **Flash-Free Launch & Instant Close** — Hidden until painted; hides immediately on close before tearing down WebView2.
+
+          > **SmartScreen note:** New unsigned indie installers may show *"Windows protected your PC"* — click **More info → Run anyway**.
+          EOF
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: Boom Live Wallpaper Studio ${{ github.ref_name }}
+          body_path: release-body.md
+          generate_release_notes: true
+          files: artifacts/*

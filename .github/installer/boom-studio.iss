@@ -51,9 +51,9 @@ Name: "startup"; Description: "Launch Boom Live Wallpaper Studio automatically w
 Source: "{#SourceExe}"; DestDir: "{app}"; DestName: "Boom Studio.exe"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\Boom Live Wallpaper Studio"; Filename: "{app}\Boom Studio.exe"
+Name: "{group}\Boom Live Wallpaper Studio"; Filename: "{app}\Boom Studio.exe"; IconFilename: "{app}\Boom Studio.exe"
 Name: "{group}\Uninstall Boom Studio"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\Boom Live Wallpaper Studio"; Filename: "{app}\Boom Studio.exe"; Tasks: desktopicon
+Name: "{autodesktop}\Boom Live Wallpaper Studio"; Filename: "{app}\Boom Studio.exe"; IconFilename: "{app}\Boom Studio.exe"; Tasks: desktopicon
 
 [Registry]
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "Boom Live Wallpaper Studio"; ValueData: """{app}\Boom Studio.exe"" --minimized"; Flags: uninsdeletevalue; Tasks: startup

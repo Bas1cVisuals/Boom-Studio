@@ -445,21 +445,25 @@ fn serve_asset(raw_path: &str) -> Response<Cow<'static, [u8]>> {
     match path {
         "/" | "/index.html" => Response::builder()
             .header(CONTENT_TYPE, "text/html; charset=utf-8")
+            .header("Cache-Control", "no-store")
             .header("X-Content-Type-Options", "nosniff")
             .body(Cow::Borrowed(include_bytes!("ui/index.html") as &[u8]))
             .unwrap(),
         "/styles.css" => Response::builder()
             .header(CONTENT_TYPE, "text/css; charset=utf-8")
+            .header("Cache-Control", "no-store")
             .header("X-Content-Type-Options", "nosniff")
             .body(Cow::Borrowed(include_bytes!("ui/styles.css") as &[u8]))
             .unwrap(),
         "/app.js" => Response::builder()
             .header(CONTENT_TYPE, "application/javascript; charset=utf-8")
+            .header("Cache-Control", "no-store")
             .header("X-Content-Type-Options", "nosniff")
             .body(Cow::Borrowed(include_bytes!("ui/app.js") as &[u8]))
             .unwrap(),
         "/logo.png" => Response::builder()
             .header(CONTENT_TYPE, "image/png")
+            .header("Cache-Control", "no-store")
             .header("X-Content-Type-Options", "nosniff")
             .body(Cow::Borrowed(include_bytes!("ui/logo.png") as &[u8]))
             .unwrap(),

@@ -1,22 +1,22 @@
 <p align="center">
-  <img src=".github/assets/banner.svg" alt="Boom Live Wallpaper Studio Banner" width="100%" />
+  <img src=".github/assets/banner.svg" alt="Bloom Live Wallpaper Studio Banner" width="100%" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/Bas1cVisuals/Boom-Studio/actions/workflows/ci.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/Bas1cVisuals/Boom-Studio/ci.yml?branch=main&style=for-the-badge&label=CI&color=22c55e&labelColor=18181b" alt="CI Status" />
+  <a href="https://github.com/Bas1cVisuals/Bloom-Studio/actions/workflows/ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/Bas1cVisuals/Bloom-Studio/ci.yml?branch=main&style=for-the-badge&label=CI&color=22c55e&labelColor=18181b" alt="CI Status" />
   </a>
-  <a href="https://github.com/Bas1cVisuals/Boom-Studio/releases/latest">
-    <img src="https://img.shields.io/github/v/release/Bas1cVisuals/Boom-Studio?style=for-the-badge&label=Release&color=e4e4e7&labelColor=18181b" alt="Latest Release" />
+  <a href="https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest">
+    <img src="https://img.shields.io/github/v/release/Bas1cVisuals/Bloom-Studio?style=for-the-badge&label=Release&color=e4e4e7&labelColor=18181b" alt="Latest Release" />
   </a>
-  <a href="https://github.com/Bas1cVisuals/Boom-Studio/releases">
-    <img src="https://img.shields.io/github/downloads/Bas1cVisuals/Boom-Studio/total?style=for-the-badge&label=Downloads&color=d4d4d8&labelColor=18181b" alt="Total Downloads" />
+  <a href="https://github.com/Bas1cVisuals/Bloom-Studio/releases">
+    <img src="https://img.shields.io/github/downloads/Bas1cVisuals/Bloom-Studio/total?style=for-the-badge&label=Downloads&color=d4d4d8&labelColor=18181b" alt="Total Downloads" />
   </a>
-  <a href="https://github.com/Bas1cVisuals/Boom-Studio/stargazers">
-    <img src="https://img.shields.io/github/stars/Bas1cVisuals/Boom-Studio?style=for-the-badge&label=Stars&color=f4f4f5&labelColor=18181b" alt="GitHub Stars" />
+  <a href="https://github.com/Bas1cVisuals/Bloom-Studio/stargazers">
+    <img src="https://img.shields.io/github/stars/Bas1cVisuals/Bloom-Studio?style=for-the-badge&label=Stars&color=f4f4f5&labelColor=18181b" alt="GitHub Stars" />
   </a>
   <a href="LICENSE">
-    <img src="https://img.shields.io/github/license/Bas1cVisuals/Boom-Studio?style=for-the-badge&label=License&color=f4f4f5&labelColor=18181b" alt="License" />
+    <img src="https://img.shields.io/github/license/Bas1cVisuals/Bloom-Studio?style=for-the-badge&label=License&color=f4f4f5&labelColor=18181b" alt="License" />
   </a>
 </p>
 
@@ -29,25 +29,25 @@
 
 ## Download & Install
 
-No coding or build tools needed — grab the installer for your device from the [**Latest Releases page**](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest):
+No coding or build tools needed — grab the installer for your device from the [**Latest Releases page**](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest):
 
 | Platform | Architecture | Recommended Installer | Portable Binary |
 | :--- | :--- | :--- | :--- |
-| **Windows 10 / 11** | `x86_64` *(Most PCs)* | [**`BoomStudio-Setup-x86_64.exe`**](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/BoomStudio-Setup-x86_64.exe) | [`Boom-Studio-windows-x86_64.exe`](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/Boom-Studio-windows-x86_64.exe) |
-| **Windows 11 on ARM** | `ARM64` *(Snapdragon X)* | [**`BoomStudio-Setup-arm64.exe`**](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/BoomStudio-Setup-arm64.exe) | [`Boom-Studio-windows-arm64.exe`](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/Boom-Studio-windows-arm64.exe) |
-| **Ubuntu / Debian** | `x86_64` | [**`boom-studio_1.1.0_amd64.deb`**](https://github.com/Bas1cVisuals/Boom-Studio/releases/download/v1.1.0/boom-studio_1.1.0_amd64.deb) | [`boom-studio-linux-x86_64.tar.gz`](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/boom-studio-linux-x86_64.tar.gz) |
-| **Linux ARM64 / Raspberry Pi** | `ARM64` | [**`boom-studio_1.1.0_arm64.deb`**](https://github.com/Bas1cVisuals/Boom-Studio/releases/download/v1.1.0/boom-studio_1.1.0_arm64.deb) | [`boom-studio-linux-arm64.tar.gz`](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/boom-studio-linux-arm64.tar.gz) |
-| **macOS** | `ARM64` *(Apple Silicon)* | [**`BoomStudio-macOS-arm64.dmg`**](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/BoomStudio-macOS-arm64.dmg) | [`boom-studio-macos-arm64.tar.gz`](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/boom-studio-macos-arm64.tar.gz) |
+| **Windows 10 / 11** | `x86_64` *(Most PCs)* | [**`BoomStudio-Setup-x86_64.exe`**](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/BoomStudio-Setup-x86_64.exe) | [`Boom-Studio-windows-x86_64.exe`](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/Boom-Studio-windows-x86_64.exe) |
+| **Windows 11 on ARM** | `ARM64` *(Snapdragon X)* | [**`BoomStudio-Setup-arm64.exe`**](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/BoomStudio-Setup-arm64.exe) | [`Boom-Studio-windows-arm64.exe`](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/Boom-Studio-windows-arm64.exe) |
+| **Ubuntu / Debian** | `x86_64` | [**`boom-studio_1.1.0_amd64.deb`**](https://github.com/Bas1cVisuals/Bloom-Studio/releases/download/v1.1.0/boom-studio_1.1.0_amd64.deb) | [`boom-studio-linux-x86_64.tar.gz`](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/boom-studio-linux-x86_64.tar.gz) |
+| **Linux ARM64 / Raspberry Pi** | `ARM64` | [**`boom-studio_1.1.0_arm64.deb`**](https://github.com/Bas1cVisuals/Bloom-Studio/releases/download/v1.1.0/boom-studio_1.1.0_arm64.deb) | [`boom-studio-linux-arm64.tar.gz`](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/boom-studio-linux-arm64.tar.gz) |
+| **macOS** | `ARM64` *(Apple Silicon)* | [**`BoomStudio-macOS-arm64.dmg`**](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/BoomStudio-macOS-arm64.dmg) | [`boom-studio-macos-arm64.tar.gz`](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/boom-studio-macos-arm64.tar.gz) |
 
 > **Windows SmartScreen:** Because the app is brand-new and unsigned, Windows may show *"Windows protected your PC"* — click **More info → Run anyway**. Every release includes `SHA256SUMS.txt` so you can verify downloads.
 
 ---
 
-## Why Boom Studio Exists (How It Started)
+## Why Bloom Studio Exists (How It Started)
 
 Windows still doesn't include built-in live video wallpaper support, and most third-party alternatives feel heavy: they bundle an entire browser (150 MB+ downloads), keep Chromium processes running 24/7, or compete with games for GPU time.
 
-**Boom Live Wallpaper Studio** started as a simple idea:
+**Bloom Live Wallpaper Studio** started as a simple idea:
 
 > *What if a wallpaper engine behaved like a disciplined native utility — quiet while you work, invisible while you game, sharp on multiple monitors, and genuinely enjoyable to open?*
 
@@ -85,9 +85,9 @@ flowchart LR
 
 ---
 
-## Why People Should Use Boom Studio
+## Why People Should Use Bloom Studio
 
-| What Matters | Typical Heavy Wallpaper Apps | Boom Live Wallpaper Studio |
+| What Matters | Typical Heavy Wallpaper Apps | Bloom Live Wallpaper Studio |
 | :--- | :--- | :--- |
 | **Installer / Binary Size** | 100 – 400+ MB (bundled browser) | **~1.8 MB** native Rust binary |
 | **UI RAM While Closed to Tray** | Persistent browser process 24/7 | **Destroyed on close** + auto `trim_memory()` |
@@ -149,7 +149,7 @@ Generates crisp `480×270` cached JPEG previews atomically using a 3-tier fallba
 1. Install [Rust](https://rustup.rs/) and **Visual Studio Build Tools** (*Desktop development with C++*).
 2. Clone the repository:
    ```powershell
-   git clone https://github.com/Bas1cVisuals/Boom-Studio.git
+   git clone https://github.com/Bas1cVisuals/Bloom-Studio.git
    cd Boom-Studio
    ```
 3. Build the optimized release executable:
@@ -178,7 +178,7 @@ cargo build --release
 
 ## Quick FAQ
 
-- **Does Boom Studio use Electron?** No. It is a native Rust binary (~1.8 MB). It uses the OS's built-in WebView2 only while the Studio window is open, and destroys it when closed to the tray.
+- **Does Bloom Studio use Electron?** No. It is a native Rust binary (~1.8 MB). It uses the OS's built-in WebView2 only while the Studio window is open, and destroys it when closed to the tray.
 - **Why does memory look higher while a 4K live video plays?** A single uncompressed 4K frame is ~33 MB in memory. Media Foundation's decode queue plus dual-monitor swapchains hold active frames while playing; pausing, using static wallpapers, or closing the Studio window trims memory immediately.
 - **Does it affect gaming FPS?** Enable **Auto-pause on fullscreen apps** (on by default) so live playback pauses automatically while you game.
 - **Do I need FFmpeg?** No. Windows Media Foundation handles common formats out of the box; if you happen to have `ffmpeg` installed on `PATH`, Boom quietly uses it as a fallback for exotic preview codecs.

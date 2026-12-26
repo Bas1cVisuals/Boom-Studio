@@ -82,7 +82,7 @@ jobs:
           Architecture: amd64
           Depends: libwebkit2gtk-4.1-0, libgtk-3-0
           Recommends: mpv, ffmpegthumbnailer
-          Maintainer: Boom Studio <https://github.com/Bas1cVisuals/Boom-Studio>
+          Maintainer: Bloom Studio <https://github.com/Bas1cVisuals/Bloom-Studio>
           Description: Ultra-lightweight multi-monitor live and static wallpaper engine
           EOF
           dpkg-deb --build "$PKG" "boom-studio_${VER}_amd64.deb"
@@ -131,7 +131,7 @@ jobs:
           Architecture: arm64
           Depends: libwebkit2gtk-4.1-0, libgtk-3-0
           Recommends: mpv, ffmpegthumbnailer
-          Maintainer: Boom Studio <https://github.com/Bas1cVisuals/Boom-Studio>
+          Maintainer: Bloom Studio <https://github.com/Bas1cVisuals/Bloom-Studio>
           Description: Ultra-lightweight multi-monitor live and static wallpaper engine
           EOF
           dpkg-deb --build "$PKG" "boom-studio_${VER}_arm64.deb"
@@ -211,9 +211,9 @@ jobs:
         run: |
           VER="${GITHUB_REF_NAME#v}"
           cat << EOF > release-body.md
-          ## Boom Live Wallpaper Studio ${GITHUB_REF_NAME}
+          ## Bloom Live Wallpaper Studio ${GITHUB_REF_NAME}
 
-          **Boom Studio** is an ultra-lightweight, multi-monitor **live & static wallpaper engine** with a pure Rust playback engine (\`~1.8 MB\`) and an on-demand OS WebView2 studio UI that unloads completely when closed to the system tray.
+          **Bloom Studio** is an ultra-lightweight, multi-monitor **live & static wallpaper engine** with a pure Rust playback engine (\`~1.87 MB\`) and an on-demand OS WebView2 studio UI that unloads completely when closed to the system tray.
 
           ### Download & Install (Recommended)
           | Platform | Architecture | Installer | Portable |
@@ -234,7 +234,7 @@ jobs:
           EOF
       - uses: softprops/action-gh-release@v2
         with:
-          name: Boom Live Wallpaper Studio ${{ github.ref_name }}
+          name: Bloom Live Wallpaper Studio ${{ github.ref_name }}
           body_path: release-body.md
           generate_release_notes: true
           files: artifacts/*

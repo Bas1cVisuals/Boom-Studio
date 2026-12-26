@@ -21,15 +21,23 @@
 </p>
 
 <p align="center">
-  <strong>A fast, minimal, multi-monitor live &amp; static wallpaper engine for Windows (with Linux &amp; macOS support).</strong><br/>
-  Built with a <strong>100% native Rust playback engine</strong> and an <strong>on-demand WebView2 studio UI</strong> that unloads completely when closed to the system tray.
+  <strong>Your desktop, in bloom.</strong><br/>
+  A fast, calm, multi-monitor live &amp; static wallpaper engine powered by a <strong>~1.87 MB native Rust engine</strong> and an <strong>on-demand WebView2 Bento Studio UI</strong> that unloads completely when closed to the system tray.
+</p>
+
+<p align="center">
+  <a href="#download--install"><strong>Download</strong></a> ·
+  <a href="#features"><strong>Features</strong></a> ·
+  <a href="#how-it-works"><strong>Architecture</strong></a> ·
+  <a href="#roadmap"><strong>Roadmap</strong></a> ·
+  <a href="https://github.com/Bas1cVisuals/Bloom-Studio/discussions"><strong>Discussions</strong></a>
 </p>
 
 ---
 
 ## Download & Install
 
-No coding or build tools needed — grab the installer for your device from the [**Latest Releases page**](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest):
+No coding or build tools required — grab the latest installer for your device from [**Releases**](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest):
 
 | Platform | Architecture | Recommended Installer | Portable Binary |
 | :--- | :--- | :--- | :--- |
@@ -39,85 +47,53 @@ No coding or build tools needed — grab the installer for your device from the 
 | **Linux ARM64 / Raspberry Pi** | `ARM64` | [**`boom-studio_2.1.0_arm64.deb`**](https://github.com/Bas1cVisuals/Bloom-Studio/releases/download/v2.1.0/boom-studio_2.1.0_arm64.deb) | [`boom-studio-linux-arm64.tar.gz`](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/boom-studio-linux-arm64.tar.gz) |
 | **macOS** | `ARM64` *(Apple Silicon)* | [**`BoomStudio-macOS-arm64.dmg`**](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/BoomStudio-macOS-arm64.dmg) | [`boom-studio-macos-arm64.tar.gz`](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/boom-studio-macos-arm64.tar.gz) |
 
-> **Windows SmartScreen:** Because the app is brand-new and unsigned, Windows may show *"Windows protected your PC"* — click **More info → Run anyway**. Every release includes `SHA256SUMS.txt` so you can verify downloads.
+> **Windows SmartScreen:** New unsigned indie releases may show *"Windows protected your PC"* — click **More info → Run anyway**.
+>
+> **Verify downloads:** Every release publishes `SHA256SUMS.txt`. Check on Windows with:
+> ```powershell
+> Get-FileHash .\BloomStudio-Setup-x86_64.exe -Algorithm SHA256
+> ```
 
 ---
 
-## Why Bloom Studio Exists (How It Started)
+## Why Choose Bloom Studio?
 
-Windows still doesn't include built-in live video wallpaper support, and most third-party alternatives feel heavy: they bundle an entire browser (150 MB+ downloads), keep Chromium processes running 24/7, or compete with games for GPU time.
-
-**Bloom Live Wallpaper Studio** started as a simple idea:
-
-> *What if a wallpaper engine behaved like a disciplined native utility — quiet while you work, invisible while you game, sharp on multiple monitors, and genuinely enjoyable to open?*
-
-The result is a **1.8 MB** standalone app with a clean monochrome **Minimal Studio + Visual Desk** interface that stays out of your way the moment you close it.
-
----
-
-## How It Works (Honest Architecture)
-
-Bloom splits the app into **two lightweight layers** so you get both native performance *and* a crisp modern UI:
-
-```mermaid
-flowchart LR
-    subgraph Engine ["Always-On Native Rust Engine (~1.8 MB)"]
-        MF["Media Foundation + D3D11 + DirectComposition"]
-        Tray["System Tray, Hot-Plug & Auto-Pause Watcher"]
-        Thumb["3-Tier Wide-Codec Thumbnail Pipeline"]
-        Upd["Signed Ed25519 / SHA-256 Updater"]
-    end
-
-    subgraph UI ["On-Demand Studio UI (Closed = Destroyed)"]
-        WV["OS WebView2 (via wry) — HTML / CSS / JS"]
-    end
-
-    WV <-->|"Strict origin-checked IPC"| Engine
-```
-
-1. **The Engine (Pure Rust — always runs while your wallpaper is active):**
-   - Renders live videos on Windows using **Direct3D 11 + DirectComposition + Media Foundation** (supporting both classic `WorkerW` and **Windows 11 24H2+ `Progman`** desktop layering).
-   - Applies static wallpapers natively (`IDesktopWallpaper` on Windows) with **0% GPU** and **zero idle timers**.
-   - Watches for fullscreen apps/games, battery/Energy Saver, session lock (`Win+L`), sleep/wake, Explorer restarts (`TaskbarCreated`), and monitor hot-plugs.
-2. **The Studio UI (On-Demand WebView2 via `wry` — zero Electron, zero bundled browser):**
-   - Uses the **WebView2 runtime already built into Windows 11/10** (WebKitGTK on Linux, WKWebView on macOS) — that's why the executable is **~1.8 MB** instead of 150 MB+.
-   - **Created only when you open the window.** The instant you click **X**, the window hides immediately for 0 ms perceived close latency, **destroys the WebView2 instance**, and trims working-set memory so no browser UI sits in RAM while you work or game.
-
----
-
-## Why People Should Use Bloom Studio
+Most desktop wallpaper engines bundle an entire browser (`150–400 MB`), keep heavy UI processes running 24/7, or eat GPU headroom while you work and game. **Bloom Studio** is engineered to stay invisible when closed and effortless when open.
 
 | What Matters | Typical Heavy Wallpaper Apps | Bloom Live Wallpaper Studio |
 | :--- | :--- | :--- |
-| **Installer / Binary Size** | 100 – 400+ MB (bundled browser) | **~1.8 MB** native Rust binary |
-| **UI RAM While Closed to Tray** | Persistent browser process 24/7 | **Destroyed on close** + auto `trim_memory()` |
-| **Static Wallpaper Usage** | Often still keeps engine awake | **0% GPU**, zero idle timers |
-| **Multi-Monitor Control** | Nested dropdowns & menus | **Visual Desk** with scaled monitor previews |
-| **Video Preview Reliability** | Fails silently on uncommon codecs | **3-tier pipeline** (MF + NV12 + optional `ffmpeg`) |
-| **Launch Feel** | White/black blank flash on open | **Flash-free reveal** (hidden until painted) |
-| **Updates Security** | Plain downloads | **Ed25519 signature + SHA-256** verification |
+| **Binary / Download Size** | 100 – 400+ MB (bundled browser) | **~1.87 MB** native Rust executable |
+| **UI RAM While in Tray** | Persistent browser process 24/7 | **Destroyed on close** + auto `trim_memory()` |
+| **Multi-Monitor Video Sync** | 1 decoder per monitor | **1 shared decoder** across synced displays |
+| **Static Wallpapers** | Often keeps render loop alive | **0% GPU**, zero idle timers |
+| **Multi-Monitor Controls** | Nested dropdown menus | **Bento Display Cards + Drag-to-Display** |
+| **Video Preview Codecs** | Fails silently on uncommon codecs | **3-tier pipeline** (MF + NV12 + optional `ffmpeg`) |
+| **Open / Close Latency** | White/black blank flash | **Flash-free reveal** & instant hide-on-close |
+| **Release Integrity** | Plain unsigned downloads | **`SHA256SUMS.txt`** + Ed25519 updater architecture |
 
 ---
 
-## Key Features
+## Features
 
-### Bento Studio Dashboard + Adaptive Glow
-- **Minimal Top Bar (No Sidebar)** — Sculpted Ceramic Bloom icon, live pulsing status dot, 1-click **Eco** toggle, Black / White theme switch, Settings, and **`+ Add Media`**.
+### Bento Studio Dashboard & Adaptive Glow
+- **Minimal Top Bar (No Sidebar)** — Sculpted Ceramic Bloom icon, pulsing live status dot, 1-click **Eco** toggle, Black/White theme switch, Settings, and **`+ Add Media`**.
 - **Now Playing Hero Tile** — Full-bleed rounded preview with frosted glass **`Pause` / `Mute` / `Stop`**, **`Fill / Fit / Stretch`**, volume slider, and **`Synced · 1 Shared Decoder`** indicator.
-- **Stacked Display Cards + Drag-to-Display** — Click **or drag any wallpaper card straight onto Display 1 or Display 2** to assign it instantly, or toggle **Sync All**.
-- **Adaptive Ambient Glow** — Zero-bloat `8×8` `<canvas>` color sampler smoothly tints the studio backlight behind the frosted Bento cards to match your active wallpaper over pure Black (`#09090b`) or White (`#fafafa`).
-- **Redesigned Settings** — Grouped cards (`Appearance`, `Performance & Power`, `Displays & Startup`, `Updates`) with custom pill toggle switches.
+- **Drag-to-Display Multi-Monitor Control** — Click or **drag any wallpaper card straight onto Display 1 or Display 2** to assign it instantly, or toggle **Sync All**.
+- **Adaptive Ambient Glow** — Zero-bloat `8×8` `<canvas>` sampler smoothly tints the studio backlight behind the frosted Bento cards to match your active wallpaper over pure **Black (`#09090b`)** or **White (`#fafafa`)**.
+- **Refined Settings** — Clean grouped cards (`Appearance`, `Performance & Power`, `Displays & Startup`, `Updates`) with custom pill toggle switches.
+
+### Native Performance & Gamer Discipline
+- **Single-Decode Shared Multi-Monitor Engine** — Synced displays share **1 `ID3D11Device`**, **1 `IMFDXGIDeviceManager`**, and **1 `IMFMediaEngine` decoder** for frame-locked playback and lower VRAM/GPU/RAM usage.
+- **Smart Auto-Pause** — Pauses live playback automatically when a **fullscreen app or game** is active, on **battery / Energy Saver**, on **session lock (`Win+L`)**, or during **sleep/suspend**.
+- **Silent Mute & Eco Mode** — Forces effective volume to `0.0` when muted; optional **30 FPS Eco cap** halves composition wakeups on laptops.
+- **Automatic Memory Trimming** — Runs `trim_memory()` after thumbnail extraction, wallpaper switches, removals, **Stop**, and closing to the tray.
+- **Bulletproof Recovery** — Handles Explorer restarts (`TaskbarCreated`), display hot-plugs, sleep/wake transitions, missing drives (with 1-click **Relocate**), and corrupt configs (automatic backup).
 
 ### Wide-Codec Media Previews (Zero Bloat)
-Generates crisp `480×270` cached JPEG previews atomically using a 3-tier fallback chain:
-1. **Windows Media Foundation** with `MF_SOURCE_READER_ENABLE_VIDEO_PROCESSING` + `MF_READWRITE_ENABLE_HARDWARE_TRANSFORMS` (H.264, HEVC/H.265, VP8/VP9, AV1, WMV, MOV, WebM).
-2. **Pure-Rust `NV12` → `RGBA`** conversion fallback for decoders that don't negotiate RGB32 directly.
-3. **Optional system `ffmpeg` fallback** (if installed on your `PATH` — never bundled) for MKV, ProRes, 10-bit codecs, FLV, and animated WebP/GIF.
-
-### Smart Auto-Pause & Memory Discipline
-- Automatically pauses live playback when a **fullscreen app or game** is active, when on **battery / Energy Saver**, when **locked (`Win+L`)**, or during **sleep/suspend**.
-- Optional **Eco Mode (30 FPS cap)** halves desktop composition wakeups for laptops.
-- Automatically trims working-set memory after thumbnail generation completes, after switching/removing active wallpapers, on **Stop**, and on **Close to Tray**.
+Generates crisp `480×270` cached JPEG previews atomically using a 3-tier chain:
+1. **Windows Media Foundation** with `MF_SOURCE_READER_ENABLE_VIDEO_PROCESSING` & `MF_READWRITE_ENABLE_HARDWARE_TRANSFORMS` (H.264, HEVC/H.265, VP8/VP9, AV1, WMV, MOV, WebM).
+2. **Pure-Rust `NV12` → `RGBA`** software conversion fallback.
+3. **Optional system `ffmpeg` fallback** (if installed on `PATH` — never bundled) for MKV, ProRes, 10-bit codecs, FLV, and animated WebP/GIF.
 
 ### Keyboard Shortcuts
 | Shortcut | Action |
@@ -130,35 +106,91 @@ Generates crisp `480×270` cached JPEG previews atomically using a 3-tier fallba
 
 ---
 
+## How It Works
+
+Bloom splits work into **two clean layers** so you get native speed *and* a modern desktop interface:
+
+```mermaid
+flowchart LR
+    subgraph Engine ["Always-On Native Rust Engine (~1.87 MB)"]
+        MF["Media Foundation + D3D11 + DirectComposition"]
+        Tray["System Tray, Hot-Plug & Auto-Pause Watcher"]
+        Thumb["3-Tier Wide-Codec Thumbnail Pipeline"]
+        Upd["Signed Ed25519 / SHA-256 Updater"]
+    end
+
+    subgraph UI ["On-Demand Studio UI (Closed = Destroyed)"]
+        WV["OS WebView2 (via wry) — Bento HTML / CSS / JS"]
+    end
+
+    WV <-->|"Strict origin-checked IPC"| Engine
+```
+
+- **Engine (100% Rust):** Always handles live video decoding (Direct3D 11 + DirectComposition + Media Foundation, supporting classic `WorkerW` and **Windows 11 24H2+ `Progman`** layering), static wallpapers, auto-pause watchers, thumbnails, and the system tray.
+- **Studio UI (On-Demand OS WebView2 via `wry`):** Uses the WebView2 runtime built into Windows (no Electron, no bundled browser). **Created only when opened; destroyed immediately on close** with `Cache-Control: no-store` so upgrades always display the latest UI & icon.
+
+---
+
 ## Platform Support
 
 | Feature | Windows (`x64` / `ARM64`) | Linux (`x64` / `ARM64`) | macOS (`ARM64`) |
 | :--- | :---: | :---: | :---: |
 | **Static Wallpapers** (`PNG`, `JPG`, `WebP`, `BMP`) | Native `IDesktopWallpaper` | `gsettings`, `plasma`, `swww`, `swaybg`, `feh` | Native `osascript` |
 | **Live Video** (`MP4`, `WebM`, `MKV`, `MOV`, `WMV`, `AVI`) | D3D11 + DirectComposition + MF | `mpvpaper` (Wayland) / `mpv` (X11) | Planned |
-| **Multi-Monitor Visual Desk** | Yes (per-monitor + Sync All) | Display-wide | Display-wide |
+| **Shared Multi-Monitor Sync & Drag-to-Display** | Yes | Display-wide | Display-wide |
 | **Auto-Pause on Battery** | `GetSystemPowerStatus` | `/sys/class/power_supply` | `pmset -g batt` |
 | **Auto-Pause on Fullscreen / Lock** | Native Win32 + WTS | — | — |
 | **System Tray & Autostart** | `Shell_NotifyIconW` + Registry | XDG `.desktop` autostart | — |
 
 ---
 
-## Getting Started (Beginner-Friendly)
+## How Boom Became Bloom
 
-### Run from Source (Windows)
-1. Install [Rust](https://rustup.rs/) and **Visual Studio Build Tools** (*Desktop development with C++*).
-2. Clone the repository:
-   ```powershell
-   git clone https://github.com/Bas1cVisuals/Bloom-Studio.git
-   cd Bloom-Studio
-   ```
-3. Build the optimized release executable:
-   ```powershell
-   .\build.ps1 -Arch x64
-   ```
-4. Launch `target\x86_64-pc-windows-msvc\release\boom-studio.exe` — drag and drop any `.mp4`, `.webm`, `.mkv`, `.mov`, `.png`, `.jpg`, or `.webp` file straight into the window!
+**Bloom Live Wallpaper Studio** didn't start with a marketing deck — it started with frustration over heavy desktop wallpaper apps keeping a full browser in RAM while you worked or gamed.
 
-*(On Windows ARM64 laptops: `rustup target add aarch64-pc-windows-msvc` then `.\build.ps1 -Arch arm64`.)*
+1. **The Early Spark (`Aura Paper`):** Proved native Rust + Direct3D 11 + DirectComposition + Media Foundation live wallpapers could run with an on-demand UI that unloads on close.
+2. **The Performance Push (`Boom Studio` — `v1.0` to `v1.1`):** Separated into a clean standalone project with 3-tier wide-codec previews, flash-free launch / instant close, auto `trim_memory()`, real installers, and the **Single-Decode Shared Multi-Monitor Engine**.
+3. **Finding the Soul (`Bloom Studio` — `v2.0` to `v2.1`):** Evolved from *Boom* to **Bloom** — evoking light, depth, and calm motion — paired with the **Sculpted Ceramic Bloom icon**, **Adaptive Glow** over Black & White, and the **Bento Studio Dashboard** with **drag-to-display** multi-monitor control.
+
+---
+
+## Roadmap
+
+### Shipped (`v2.1.0`)
+- [x] Native Rust engine (`~1.87 MB`) with Direct3D 11 + DirectComposition + Media Foundation
+- [x] Single-decode shared multi-monitor sync (`Sync All`)
+- [x] Bento Studio Dashboard + Adaptive Glow (Black & White themes) + Ceramic Bloom icon
+- [x] Drag-to-display multi-monitor assignment
+- [x] 3-tier wide-codec `480×270` thumbnail previews
+- [x] Flash-free open, instant hide-on-close, and automatic `trim_memory()`
+- [x] Cross-platform CI (`windows`, `linux-x64`, `linux-arm64`, `macos-arm64`) with `rust-cache` & `SHA256SUMS.txt`
+
+### Planned Next
+- [ ] **Event-driven per-monitor fullscreen pause** (`SetWinEventHook`) for instant Game Mode response
+- [ ] **Scenes / Profiles** (1-click switching between *Focus*, *Gaming*, *Night* from UI & tray)
+- [ ] **Playlists & time-of-day switching** (auto-follow Windows Light/Dark mode)
+- [ ] **Optional native HLSL ambient & audio-reactive shaders** inside D3D11 (zero extra runtime)
+- [ ] **Code signing & production Ed25519 auto-update key** (eliminate SmartScreen prompt)
+- [ ] **Live app screenshot & benchmark table** (vs Wallpaper Engine / Lively)
+
+---
+
+## Build from Source
+
+### Windows (`x64` & `ARM64`)
+Requires [Rust](https://rustup.rs/) and **Visual Studio Build Tools** (*Desktop development with C++*):
+
+```powershell
+git clone https://github.com/Bas1cVisuals/Bloom-Studio.git
+cd Bloom-Studio
+
+# Build x64 release
+.\build.ps1 -Arch x64
+
+# Cross-compile ARM64
+rustup target add aarch64-pc-windows-msvc
+.\build.ps1 -Arch arm64
+```
 
 ### Linux (`x86_64` & `ARM64`)
 ```bash
@@ -176,26 +208,20 @@ cargo build --release
 
 ---
 
-## Quick FAQ
+## Contributing & Security
 
-- **Does Bloom Studio use Electron?** No. It is a native Rust binary (~1.8 MB). It uses the OS's built-in WebView2 only while the Studio window is open, and destroys it when closed to the tray.
-- **Why does memory look higher while a 4K live video plays?** A single uncompressed 4K frame is ~33 MB in memory. Media Foundation's decode queue plus dual-monitor swapchains hold active frames while playing; pausing, using static wallpapers, or closing the Studio window trims memory immediately.
-- **Does it affect gaming FPS?** Enable **Auto-pause on fullscreen apps** (on by default) so live playback pauses automatically while you game.
-- **Do I need FFmpeg?** No. Windows Media Foundation handles common formats out of the box; if you happen to have `ffmpeg` installed on `PATH`, Bloom quietly uses it as a fallback for exotic preview codecs.
+- **Found a bug or codec issue?** Open a structured [Bug Report](https://github.com/Bas1cVisuals/Bloom-Studio/issues/new?template=bug_report.yml).
+- **Have an idea?** Share a [Feature Request](https://github.com/Bas1cVisuals/Bloom-Studio/issues/new?template=feature_request.yml) or join [Discussions](https://github.com/Bas1cVisuals/Bloom-Studio/discussions).
+- **Security issue?** Please follow [SECURITY.md](SECURITY.md) for private reporting.
 
 ---
 
-## How Boom Became Bloom
+## Quick FAQ
 
-**Bloom Live Wallpaper Studio** didn't start with a marketing deck — it started with frustration over heavy desktop wallpaper apps that kept a full browser running in RAM while you worked or gamed.
-
-1. **The Early Spark (`Aura Paper`):** A tiny native Rust experiment proving Windows live video wallpapers could run on **Direct3D 11 + DirectComposition + Media Foundation** with an on-demand UI that unloads the moment you close it.
-2. **The Performance Push (`Boom Studio` — `v1.0` to `v1.1`):** Separated into a clean standalone project with wide-codec `480×270` thumbnail previews, flash-free launch / instant close, auto `trim_memory()`, real Windows/Linux installers, and a **Single-Decode Shared Multi-Monitor Engine** (`1` decoder shared across synced displays).
-3. **Finding the Soul (`Bloom Studio` — `v2.0` to `v2.1`):** The loud name *Boom* didn't match a calm, design-first desktop tool. It evolved into **Bloom** — evoking light, depth, and smooth motion — paired with the **Sculpted Ceramic Bloom icon**, **Adaptive Glow** over pure Black & White, and the **Bento Studio Dashboard** with **drag-to-display** multi-monitor control.
-
-### Where Bloom Goes Next
-- **Zero-bloat power features:** Per-monitor occlusion/Game Mode hooks, scene profiles, and optional native HLSL ambient/audio-reactive shaders directly inside Direct3D 11.
-- **Uncompromising discipline:** Every future update ships fast, small, signed, and quiet in the tray — built for people who care about both *how their desktop looks* and *how smoothly their PC runs*.
+- **Does Bloom Studio use Electron?** No. It is a native Rust binary (`~1.87 MB`). It uses the OS's built-in WebView2 only while the Studio window is open and destroys it when closed to the tray.
+- **Why does memory look higher while a 4K live video plays?** A single uncompressed 4K frame is ~33 MB. Media Foundation's decode queue plus swapchain buffers hold active frames while playing; pausing, using static wallpapers, enabling **Sync All** (shared decoder), or closing the window trims memory immediately.
+- **Does it hurt gaming FPS?** No — **Auto-pause on fullscreen apps** is enabled by default.
+- **Do I need FFmpeg?** No. Windows Media Foundation handles common formats out of the box; if `ffmpeg` is already on your `PATH`, Bloom quietly uses it as a fallback for exotic preview codecs.
 
 ---
 

@@ -471,23 +471,39 @@ impl EngineState {
         for (mon_id, path) in &plan.create_targets {
             if let Some(mon) = mon_lookup.get(mon_id) {
                 if let Some(host) = self.host {
-                    match VideoWallpaperPlayer::new(
+                    #[cfg(target_os = "windows")]
+                    let player_res = {
+                        let existing = self.players.values().find(|p| p.matches_source(path));
+                        VideoWallpaperPlayer::new_or_share(
+                            host,
+                            mon,
+                            path,
+                            self.config.settings.fit_mode,
+                            self.config.settings.muted,
+                            self.config.settings.volume,
+                            existing,
+                        )
+                    };
+                    #[cfg(not(target_os = "windows"))]
+                    let player_res = VideoWallpaperPlayer::new(
                         host,
                         mon,
                         path,
                         self.config.settings.fit_mode,
                         self.config.settings.muted,
                         self.config.settings.volume,
-                    ) {
+                    );
+                    match player_res {
                         Ok(mut player) => {
                             #[cfg(target_os = "windows")]
                             log_line(&format!(
-                                "video started on {} ({}x{}, raised={}, mode={}): {}",
+                                "video started on {} ({}x{}, raised={}, mode={}, shared={}): {}",
                                 mon.id,
                                 mon.width,
                                 mon.height,
                                 host.is_raised_desktop,
                                 player.render_mode(),
+                                player.is_shared(),
                                 path.display()
                             ));
                             player.set_paused(paused);

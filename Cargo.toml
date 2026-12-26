@@ -1,6 +1,6 @@
 [package]
 name = "boom-studio"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2021"
 license = "MIT"
 description = "Boom Live Wallpaper Studio — Ultra-lightweight, gamer-optimized multi-monitor live and static wallpaper engine"

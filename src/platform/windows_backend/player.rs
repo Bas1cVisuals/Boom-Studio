@@ -1,10 +1,13 @@
-use crate::config::{normalize_windows_path, FitMode};
+use crate::config::{normalize_windows_path, paths_equivalent, FitMode};
 use crate::platform::windows_backend::{attach_to_desktop, to_wide, DesktopHost, OwnedHandle};
 use crate::platform::{MonitorInfo, TickOutcome};
 use anyhow::{Context, Result};
+use std::cell::RefCell;
 use std::path::{Path, PathBuf};
+use std::rc::Rc;
 use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::sync::{Arc, Once};
+use std::time::{Duration, Instant};
 use windows::core::{implement, BSTR, PCWSTR};
 use windows::Win32::Foundation::{
     BOOL, HINSTANCE, HWND, LPARAM, LRESULT, RECT, WAIT_OBJECT_0, WPARAM,
@@ -116,124 +119,185 @@ struct DCompState {
     _visual: IDCompositionVisual,
 }
 
-pub struct VideoWallpaperPlayer {
+struct SharedMediaCore {
     _notify: IMFMediaEngineNotify,
     media_engine: IMFMediaEngine,
-    waitable_handle: Option<OwnedHandle>,
-    _dcomp: Option<DCompState>,
-    swap_chain: IDXGISwapChain1,
     _dxgi_manager: IMFDXGIDeviceManager,
     d3d_device: ID3D11Device,
-    hwnd: OwnedHwnd,
     can_play: Arc<AtomicBool>,
     has_error: Arc<AtomicBool>,
     error_code: Arc<AtomicU32>,
     started_playback: bool,
     paused: bool,
+    source_path: PathBuf,
+    video_width: u32,
+    video_height: u32,
+    last_frame_at: Option<Instant>,
+    last_frame_seq: u64,
+}
+
+impl Drop for SharedMediaCore {
+    fn drop(&mut self) {
+        unsafe {
+            let _ = self.media_engine.Shutdown();
+        }
+    }
+}
+
+/// Returns true when a sibling monitor sharing the same decoder already received
+/// a fresh frame within the current tick window, avoiding double-advancing the decoder.
+fn should_reuse_shared_frame(
+    last_frame_at: Option<Instant>,
+    last_frame_seq: u64,
+    consumer_seq: u64,
+    now: Instant,
+) -> bool {
+    if last_frame_seq == 0 || last_frame_seq == consumer_seq {
+        return false;
+    }
+    last_frame_at
+        .map(|t| now.saturating_duration_since(t) <= Duration::from_millis(12))
+        .unwrap_or(false)
+}
+
+pub struct VideoWallpaperPlayer {
+    core: Rc<RefCell<SharedMediaCore>>,
+    waitable_handle: Option<OwnedHandle>,
+    _dcomp: Option<DCompState>,
+    swap_chain: IDXGISwapChain1,
+    hwnd: OwnedHwnd,
+    last_rendered_seq: u64,
     frame_slot_ready: bool,
     render_mode: &'static str,
     fit_mode: FitMode,
     monitor_bounds: (i32, i32, i32, i32),
-    source_path: PathBuf,
     target_width: u32,
     target_height: u32,
-    video_width: u32,
-    video_height: u32,
 }
 
 impl VideoWallpaperPlayer {
-    pub fn new(
+    /// Creates a new player, or reuses `existing`'s hardware `IMFMediaEngine` + `ID3D11Device`
+    /// when both monitors play the same video source (single-decode multi-monitor sync).
+    pub fn new_or_share(
         host: DesktopHost,
         monitor: &MonitorInfo,
         video_path: &Path,
         fit_mode: FitMode,
         muted: bool,
         volume: f32,
+        existing: Option<&VideoWallpaperPlayer>,
     ) -> Result<Self> {
         let hwnd = OwnedHwnd(create_host_window(monitor)?);
         attach_to_desktop(hwnd.raw(), host, monitor)?;
 
         let target_width = monitor.width.max(1) as u32;
         let target_height = monitor.height.max(1) as u32;
+        let clean_path = normalize_windows_path(video_path.to_path_buf());
 
-        let d3d_device = create_d3d11_device()?;
-        let (swap_chain, waitable_handle, dcomp, render_mode) =
-            create_swap_chain(&d3d_device, hwnd.raw(), target_width, target_height)?;
+        let core = if let Some(sibling) = existing.filter(|p| p.matches_source(&clean_path)) {
+            Rc::clone(&sibling.core)
+        } else {
+            let d3d_device = create_d3d11_device()?;
 
-        let mut reset_token: u32 = 0;
-        let mut dxgi_manager: Option<IMFDXGIDeviceManager> = None;
-        unsafe {
-            MFCreateDXGIDeviceManager(&mut reset_token, &mut dxgi_manager)?;
-            let mgr = dxgi_manager
-                .as_ref()
-                .context("MFCreateDXGIDeviceManager returned None")?;
-            mgr.ResetDevice(&d3d_device, reset_token)?;
-        }
-        let dxgi_manager = dxgi_manager.unwrap();
+            let mut reset_token: u32 = 0;
+            let mut dxgi_manager: Option<IMFDXGIDeviceManager> = None;
+            unsafe {
+                MFCreateDXGIDeviceManager(&mut reset_token, &mut dxgi_manager)?;
+                let mgr = dxgi_manager
+                    .as_ref()
+                    .context("MFCreateDXGIDeviceManager returned None")?;
+                mgr.ResetDevice(&d3d_device, reset_token)?;
+            }
+            let dxgi_manager = dxgi_manager.unwrap();
 
-        let can_play = Arc::new(AtomicBool::new(false));
-        let has_error = Arc::new(AtomicBool::new(false));
-        let error_code = Arc::new(AtomicU32::new(0));
-        let notify: IMFMediaEngineNotify = MediaEngineNotify {
-            can_play: can_play.clone(),
-            has_error: has_error.clone(),
-            error_code: error_code.clone(),
-        }
-        .into();
+            let can_play = Arc::new(AtomicBool::new(false));
+            let has_error = Arc::new(AtomicBool::new(false));
+            let error_code = Arc::new(AtomicU32::new(0));
+            let notify: IMFMediaEngineNotify = MediaEngineNotify {
+                can_play: can_play.clone(),
+                has_error: has_error.clone(),
+                error_code: error_code.clone(),
+            }
+            .into();
 
-        let media_engine = unsafe {
-            let mut attrs: Option<IMFAttributes> = None;
-            MFCreateAttributes(&mut attrs, 3)?;
-            let attrs = attrs.context("MFCreateAttributes returned None")?;
-            attrs.SetUnknown(&MF_MEDIA_ENGINE_DXGI_MANAGER, &dxgi_manager)?;
-            attrs.SetUINT32(
-                &MF_MEDIA_ENGINE_VIDEO_OUTPUT_FORMAT,
-                DXGI_FORMAT_B8G8R8A8_UNORM.0 as u32,
-            )?;
-            attrs.SetUnknown(
-                &windows::Win32::Media::MediaFoundation::MF_MEDIA_ENGINE_CALLBACK,
-                &notify,
-            )?;
+            let media_engine = unsafe {
+                let mut attrs: Option<IMFAttributes> = None;
+                MFCreateAttributes(&mut attrs, 3)?;
+                let attrs = attrs.context("MFCreateAttributes returned None")?;
+                attrs.SetUnknown(&MF_MEDIA_ENGINE_DXGI_MANAGER, &dxgi_manager)?;
+                attrs.SetUINT32(
+                    &MF_MEDIA_ENGINE_VIDEO_OUTPUT_FORMAT,
+                    DXGI_FORMAT_B8G8R8A8_UNORM.0 as u32,
+                )?;
+                attrs.SetUnknown(
+                    &windows::Win32::Media::MediaFoundation::MF_MEDIA_ENGINE_CALLBACK,
+                    &notify,
+                )?;
 
-            let factory: IMFMediaEngineClassFactory =
-                CoCreateInstance(&CLSID_MFMediaEngineClassFactory, None, CLSCTX_INPROC_SERVER)?;
-            factory.CreateInstance(0, &attrs)?
+                let factory: IMFMediaEngineClassFactory =
+                    CoCreateInstance(&CLSID_MFMediaEngineClassFactory, None, CLSCTX_INPROC_SERVER)?;
+                factory.CreateInstance(0, &attrs)?
+            };
+
+            let url = BSTR::from(clean_path.to_string_lossy().as_ref());
+            let effective_vol = if muted {
+                0.0
+            } else {
+                volume.clamp(0.0, 1.0) as f64
+            };
+            unsafe {
+                media_engine.SetLoop(BOOL(1))?;
+                media_engine.SetMuted(BOOL::from(muted))?;
+                media_engine.SetVolume(effective_vol)?;
+                media_engine.SetAutoPlay(BOOL(1))?;
+                media_engine.SetSource(&url)?;
+            }
+
+            Rc::new(RefCell::new(SharedMediaCore {
+                _notify: notify,
+                media_engine,
+                _dxgi_manager: dxgi_manager,
+                d3d_device,
+                can_play,
+                has_error,
+                error_code,
+                started_playback: false,
+                paused: false,
+                source_path: clean_path,
+                video_width: 0,
+                video_height: 0,
+                last_frame_at: None,
+                last_frame_seq: 0,
+            }))
         };
 
-        let clean_path = normalize_windows_path(video_path.to_path_buf());
-        let url = BSTR::from(clean_path.to_string_lossy().as_ref());
-        unsafe {
-            media_engine.SetLoop(BOOL(1))?;
-            media_engine.SetMuted(BOOL::from(muted))?;
-            media_engine.SetVolume(volume.clamp(0.0, 1.0) as f64)?;
-            media_engine.SetAutoPlay(BOOL(1))?;
-            media_engine.SetSource(&url)?;
-        }
+        let (swap_chain, waitable_handle, dcomp, render_mode) = {
+            let c = core.borrow();
+            create_swap_chain(&c.d3d_device, hwnd.raw(), target_width, target_height)?
+        };
 
         Ok(Self {
-            _notify: notify,
-            media_engine,
+            core,
             waitable_handle,
             _dcomp: dcomp,
             swap_chain,
-            _dxgi_manager: dxgi_manager,
-            d3d_device,
             hwnd,
-            can_play,
-            has_error,
-            error_code,
-            started_playback: false,
-            paused: false,
+            last_rendered_seq: 0,
             frame_slot_ready: false,
             render_mode,
             fit_mode,
             monitor_bounds: (monitor.left, monitor.top, monitor.width, monitor.height),
-            source_path: clean_path,
             target_width,
             target_height,
-            video_width: 0,
-            video_height: 0,
         })
+    }
+
+    pub fn is_shared(&self) -> bool {
+        Rc::strong_count(&self.core) > 1
+    }
+
+    pub fn matches_source(&self, path: &Path) -> bool {
+        paths_equivalent(&self.core.borrow().source_path, path)
     }
 
     pub fn render_mode(&self) -> &'static str {
@@ -244,12 +308,12 @@ impl VideoWallpaperPlayer {
         self.monitor_bounds
     }
 
-    pub fn source_path(&self) -> &Path {
-        &self.source_path
+    pub fn source_path(&self) -> PathBuf {
+        self.core.borrow().source_path.clone()
     }
 
     pub fn is_errored(&self) -> bool {
-        self.has_error.load(Ordering::SeqCst)
+        self.core.borrow().has_error.load(Ordering::SeqCst)
     }
 
     pub fn set_fit_mode(&mut self, fit_mode: FitMode) {
@@ -257,69 +321,93 @@ impl VideoWallpaperPlayer {
     }
 
     pub fn set_audio(&self, muted: bool, volume: f32) {
+        let effective_vol = if muted {
+            0.0
+        } else {
+            volume.clamp(0.0, 1.0) as f64
+        };
+        let c = self.core.borrow();
         unsafe {
-            let _ = self.media_engine.SetMuted(BOOL::from(muted));
-            let _ = self.media_engine.SetVolume(volume.clamp(0.0, 1.0) as f64);
+            let _ = c.media_engine.SetMuted(BOOL::from(muted));
+            let _ = c.media_engine.SetVolume(effective_vol);
         }
     }
 
     pub fn set_paused(&mut self, paused: bool) {
-        if self.paused == paused {
+        let mut c = self.core.borrow_mut();
+        if c.paused == paused {
             return;
         }
-        self.paused = paused;
+        c.paused = paused;
         unsafe {
             if paused {
-                let _ = self.media_engine.Pause();
-            } else if self.can_play.load(Ordering::SeqCst) {
-                let _ = self.media_engine.Play();
+                let _ = c.media_engine.Pause();
+            } else if c.can_play.load(Ordering::SeqCst) {
+                let _ = c.media_engine.Play();
             }
         }
     }
 
     pub fn tick_frame(&mut self) -> TickOutcome {
-        if self.has_error.load(Ordering::SeqCst) {
-            return TickOutcome::MediaError(self.error_code.load(Ordering::SeqCst));
-        }
+        let (video_width, video_height) = {
+            let mut c = self.core.borrow_mut();
+            if c.has_error.load(Ordering::SeqCst) {
+                return TickOutcome::MediaError(c.error_code.load(Ordering::SeqCst));
+            }
 
-        if self.can_play.load(Ordering::SeqCst) {
-            if self.video_width == 0 || self.video_height == 0 {
-                unsafe {
-                    let mut vw = 0u32;
-                    let mut vh = 0u32;
-                    if self
-                        .media_engine
-                        .GetNativeVideoSize(Some(&mut vw), Some(&mut vh))
-                        .is_ok()
-                        && vw > 0
-                        && vh > 0
-                    {
-                        self.video_width = vw;
-                        self.video_height = vh;
+            if c.can_play.load(Ordering::SeqCst) {
+                if c.video_width == 0 || c.video_height == 0 {
+                    unsafe {
+                        let mut vw = 0u32;
+                        let mut vh = 0u32;
+                        if c.media_engine
+                            .GetNativeVideoSize(Some(&mut vw), Some(&mut vh))
+                            .is_ok()
+                            && vw > 0
+                            && vh > 0
+                        {
+                            c.video_width = vw;
+                            c.video_height = vh;
+                        }
+                    }
+                }
+
+                if !c.started_playback && !c.paused {
+                    c.started_playback = true;
+                    unsafe {
+                        let _ = c.media_engine.Play();
                     }
                 }
             }
 
-            if !self.started_playback && !self.paused {
-                self.started_playback = true;
-                unsafe {
-                    let _ = self.media_engine.Play();
-                }
+            if c.paused {
+                return TickOutcome::Idle;
             }
-        }
 
-        if self.paused {
-            return TickOutcome::Idle;
-        }
+            let now = Instant::now();
+            if should_reuse_shared_frame(
+                c.last_frame_at,
+                c.last_frame_seq,
+                self.last_rendered_seq,
+                now,
+            ) {
+                self.last_rendered_seq = c.last_frame_seq;
+            } else {
+                let Ok(pts) = (unsafe { c.media_engine.OnVideoStreamTick() }) else {
+                    return TickOutcome::Idle;
+                };
+                if pts < 0 {
+                    return TickOutcome::Idle;
+                }
+                c.last_frame_seq = c.last_frame_seq.wrapping_add(1).max(1);
+                c.last_frame_at = Some(now);
+                self.last_rendered_seq = c.last_frame_seq;
+            }
+
+            (c.video_width, c.video_height)
+        };
 
         unsafe {
-            let Ok(pts) = self.media_engine.OnVideoStreamTick() else {
-                return TickOutcome::Idle;
-            };
-            if pts < 0 {
-                return TickOutcome::Idle;
-            }
-
             // Wait for a free DXGI swap-chain buffer ONLY after MediaEngine confirms a video frame
             // is due, and track `frame_slot_ready` so a signaled semaphore token is never consumed
             // and dropped without a matching Present().
@@ -339,8 +427,8 @@ impl VideoWallpaperPlayer {
             };
 
             let (src_norm, dst_rect) = compute_rects(
-                self.video_width,
-                self.video_height,
+                video_width,
+                video_height,
                 self.target_width,
                 self.target_height,
                 self.fit_mode,
@@ -352,12 +440,16 @@ impl VideoWallpaperPlayer {
                 rgbAlpha: 255,
             };
 
-            if let Err(e) = self.media_engine.TransferVideoFrame(
-                &backbuffer,
-                Some(&src_norm),
-                &dst_rect,
-                Some(&border),
-            ) {
+            let transfer_res = {
+                let c = self.core.borrow();
+                c.media_engine.TransferVideoFrame(
+                    &backbuffer,
+                    Some(&src_norm),
+                    &dst_rect,
+                    Some(&border),
+                )
+            };
+            if let Err(e) = transfer_res {
                 let hr = e.code().0;
                 if is_dxgi_device_lost_hr(hr) {
                     return TickOutcome::DeviceLost(self.device_removed_reason_or(hr));
@@ -390,22 +482,13 @@ impl VideoWallpaperPlayer {
     }
 
     fn device_removed_reason_or(&self, fallback_hr: i32) -> i32 {
+        let c = self.core.borrow();
         unsafe {
-            match self.d3d_device.GetDeviceRemovedReason() {
+            match c.d3d_device.GetDeviceRemovedReason() {
                 Ok(()) => fallback_hr,
                 Err(e) => e.code().0,
             }
         }
-    }
-}
-
-impl Drop for VideoWallpaperPlayer {
-    fn drop(&mut self) {
-        unsafe {
-            let _ = self.media_engine.Shutdown();
-        }
-        // Remaining fields drop in declaration order: waitable_handle (CloseHandle),
-        // swap_chain, dxgi_manager, d3d_device, hwnd (DestroyWindow).
     }
 }
 
@@ -810,5 +893,33 @@ mod tests {
         assert!(is_dxgi_device_lost_hr(DXGI_ERROR_DEVICE_RESET.0));
         assert!(is_dxgi_device_lost_hr(DXGI_ERROR_DEVICE_HUNG.0));
         assert!(!is_dxgi_device_lost_hr(DXGI_ERROR_WAS_STILL_DRAWING.0));
+    }
+
+    #[test]
+    fn shared_frame_reuse_syncs_sibling_monitor_without_double_advancing() {
+        let now = Instant::now();
+        // No frame yet -> must not reuse
+        assert!(!should_reuse_shared_frame(None, 0, 0, now));
+        // Fresh frame produced (seq 1) for consumer still at seq 0 -> reuse!
+        assert!(should_reuse_shared_frame(
+            Some(now),
+            1,
+            0,
+            now + Duration::from_millis(2)
+        ));
+        // Same consumer already rendered seq 1 -> do not reuse, advance decoder
+        assert!(!should_reuse_shared_frame(
+            Some(now),
+            1,
+            1,
+            now + Duration::from_millis(2)
+        ));
+        // Stale frame (>12ms old) -> advance decoder
+        assert!(!should_reuse_shared_frame(
+            Some(now),
+            1,
+            0,
+            now + Duration::from_millis(20)
+        ));
     }
 }

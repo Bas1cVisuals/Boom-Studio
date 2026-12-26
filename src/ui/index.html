@@ -21,144 +21,136 @@
 
     <div id="studio-shell" class="studio-shell">
       <div class="ambient-glow" aria-hidden="true"></div>
-      <!-- Slim Minimal Sidebar -->
-      <aside class="sidebar">
-        <div class="sidebar-top">
-          <div class="brand">
-            <img class="brand-crest" src="/logo.png" width="28" height="28" alt="Bloom" />
-            <div class="brand-lockup">
-              <span class="brand-name">Bloom</span>
-              <span class="brand-sub">Studio</span>
-            </div>
+
+      <!-- Minimal Top Bar (No Sidebar) -->
+      <header class="bento-header">
+        <div class="brand">
+          <img class="brand-crest" src="/logo.png" width="30" height="30" alt="Bloom" />
+          <div class="brand-lockup">
+            <span class="brand-name">Bloom</span>
+            <span class="brand-sub">Studio</span>
           </div>
-
-          <nav class="side-nav" aria-label="Workspace">
-            <button id="nav-library" class="nav-item active" data-view="library">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-              </svg>
-              <span>Library</span>
-            </button>
-            <button id="nav-screens" class="nav-item" data-view="screens">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="4" width="20" height="13" rx="2"></rect>
-                <path d="M8 20h8M12 17v3"></path>
-              </svg>
-              <span>Screens</span>
-              <span id="nav-screen-count" class="nav-badge">1</span>
-            </button>
-            <button id="settings-btn" class="nav-item" type="button">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="3"></circle>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-              </svg>
-              <span>Settings</span>
-            </button>
-          </nav>
-        </div>
-
-        <div class="sidebar-bottom">
-          <div class="sidebar-status-row">
+          <div class="header-status">
             <span id="status-dot" class="status-dot"></span>
             <span id="status-pill" class="status-pill">Idle</span>
-            <button id="eco-pill-btn" class="eco-pill" title="Toggle Eco 30 FPS mode (G)" aria-pressed="false">Eco</button>
-          </div>
-          <div class="sidebar-actions">
-            <button id="add-btn" class="btn-primary btn-block">+ Add Media</button>
-            <button id="theme-btn" class="btn-icon" title="Switch Dark / Light theme" aria-label="Switch theme">
-              <svg id="theme-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="4"></circle>
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-              </svg>
-              <svg id="theme-icon-moon" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-              </svg>
-            </button>
-          </div>
-        </div>
-      </aside>
-
-      <!-- Main Canvas -->
-      <div class="main-pane">
-        <div id="error-banner" class="error-banner hidden" role="status" aria-live="polite">
-          <div class="error-banner-body">
-            <span class="error-dot" aria-hidden="true"></span>
-            <span id="error-message" class="error-message"></span>
-          </div>
-          <div class="error-actions">
-            <button id="error-rescan-btn" class="btn-ghost btn-xs hidden" title="Re-check missing files">Re-check Drives</button>
-            <button id="error-dismiss-btn" class="btn-ghost btn-xs" title="Dismiss notice" aria-label="Dismiss notice">Dismiss</button>
           </div>
         </div>
 
-        <div id="missing-strip" class="missing-strip hidden">
-          <span id="missing-strip-text"></span>
-          <button id="missing-rescan-btn" class="btn-ghost btn-xs" title="Check if disconnected drives or moved files are back">Re-check Drives</button>
+        <div class="header-actions">
+          <button id="eco-pill-btn" class="eco-pill" title="Toggle Eco 30 FPS mode (G)" aria-pressed="false">Eco</button>
+          <button id="theme-btn" class="btn-icon" title="Switch Dark / Light theme" aria-label="Switch theme">
+            <svg id="theme-icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg id="theme-icon-moon" class="hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <button id="settings-btn" class="btn-icon" title="Settings" aria-label="Settings">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+          <button id="add-btn" class="btn-primary">+ Add Media</button>
         </div>
+      </header>
 
-        <div id="update-strip" class="update-strip hidden" role="status" aria-live="polite">
-          <span id="update-strip-text"></span>
-          <div class="error-actions">
-            <button id="update-strip-view" class="btn-primary btn-xs">View Update</button>
-            <button id="update-strip-skip" class="btn-ghost btn-xs">Skip</button>
-          </div>
+      <!-- Feedback Banners -->
+      <div id="error-banner" class="error-banner hidden" role="status" aria-live="polite">
+        <div class="error-banner-body">
+          <span class="error-dot" aria-hidden="true"></span>
+          <span id="error-message" class="error-message"></span>
         </div>
+        <div class="error-actions">
+          <button id="error-rescan-btn" class="btn-ghost btn-xs hidden" title="Re-check missing files">Re-check Drives</button>
+          <button id="error-dismiss-btn" class="btn-ghost btn-xs" title="Dismiss notice" aria-label="Dismiss notice">Dismiss</button>
+        </div>
+      </div>
 
-        <!-- Visual Desk / Active Preview Section -->
-        <section id="desk-stage" class="desk-stage">
-          <div class="desk-stage-head">
-            <div class="desk-stage-meta">
-              <div id="dock-thumb" class="dock-thumb hidden">
-                <img id="dock-thumb-img" class="hidden" alt="" />
+      <div id="missing-strip" class="missing-strip hidden">
+        <span id="missing-strip-text"></span>
+        <button id="missing-rescan-btn" class="btn-ghost btn-xs" title="Check if disconnected drives or moved files are back">Re-check Drives</button>
+      </div>
+
+      <div id="update-strip" class="update-strip hidden" role="status" aria-live="polite">
+        <span id="update-strip-text"></span>
+        <div class="error-actions">
+          <button id="update-strip-view" class="btn-primary btn-xs">View Update</button>
+          <button id="update-strip-skip" class="btn-ghost btn-xs">Skip</button>
+        </div>
+      </div>
+
+      <!-- Bento Scroll Container -->
+      <main class="bento-scroll">
+        <!-- Bento Top Grid: Hero + Stacked Displays -->
+        <section class="bento-top">
+          <!-- Now Playing Hero Tile -->
+          <div class="bento-hero">
+            <div id="dock-thumb" class="hero-media">
+              <img id="dock-thumb-img" class="hidden" alt="" />
+              <div id="hero-empty" class="hero-empty">No active wallpaper</div>
+            </div>
+            <div class="hero-scrim"></div>
+
+            <div class="hero-overlay">
+              <div class="hero-row-top">
+                <span id="desk-hint" class="glass-chip">Select a wallpaper below</span>
+                <div class="hero-quick-ctrls">
+                  <button id="play-pause-btn" class="glass-btn" title="Pause / Resume (Space)">Pause</button>
+                  <button id="mute-btn" class="glass-btn" title="Toggle Mute (M)">Muted</button>
+                  <button id="clear-btn" class="glass-btn" title="Stop live wallpaper">Stop</button>
+                </div>
               </div>
-              <div>
-                <div id="dock-title" class="desk-title">No wallpaper active</div>
-                <div id="desk-hint" class="desk-sub">Select a screen or click any wallpaper below</div>
+
+              <div class="hero-row-bottom">
+                <div class="hero-title-wrap">
+                  <div id="dock-title" class="hero-title">No wallpaper active</div>
+                  <div class="hero-fit-row">
+                    <select id="monitor-select" class="select-compact hidden" title="Target display"></select>
+                    <div class="segmented-glass" title="Fit mode">
+                      <button class="seg-btn fit-opt" data-fit="fill">Fill</button>
+                      <button class="seg-btn fit-opt" data-fit="fit">Fit</button>
+                      <button class="seg-btn fit-opt" data-fit="stretch">Stretch</button>
+                    </div>
+                  </div>
+                </div>
+                <input id="volume-slider" class="slider-hero" type="range" min="0" max="100" value="40" title="Volume" />
               </div>
             </div>
+          </div>
 
-            <div class="desk-controls">
-              <select id="monitor-select" class="select-compact hidden" title="Target display"></select>
+          <!-- Right Bento Column: Stacked Display Cards -->
+          <div class="bento-displays-col">
+            <div class="displays-head">
+              <span class="bento-label">Displays <span id="nav-screen-count" class="count-pill">1</span></span>
               <button id="sync-all-btn" class="ctrl-pill" type="button" title="Apply same wallpaper to all monitors">Sync All</button>
-              <div class="segmented-mini" title="Fit mode">
-                <button class="seg-btn fit-opt" data-fit="fill">Fill</button>
-                <button class="seg-btn fit-opt" data-fit="fit">Fit</button>
-                <button class="seg-btn fit-opt" data-fit="stretch">Stretch</button>
-              </div>
-              <button id="play-pause-btn" class="ctrl-pill" title="Pause / Resume (Space)">Pause</button>
-              <button id="mute-btn" class="ctrl-pill" title="Toggle Mute (M)">Muted</button>
-              <input id="volume-slider" class="slider" type="range" min="0" max="100" value="40" title="Volume" />
-              <button id="clear-btn" class="ctrl-pill ctrl-ghost" title="Stop live wallpaper">Stop</button>
             </div>
+            <div id="monitor-strip" class="bento-displays" aria-label="Connected Displays"></div>
           </div>
-
-          <div id="monitor-strip" class="visual-desk" aria-label="Connected Displays"></div>
         </section>
 
-        <!-- Library Toolbar -->
-        <div class="library-bar">
-          <div class="library-bar-left">
-            <span class="section-label">Collection</span>
-            <div class="filters" role="tablist">
-              <button class="filter-btn active" data-filter="all">All</button>
-              <button class="filter-btn" data-filter="video">Live</button>
-              <button class="filter-btn" data-filter="static">Static</button>
+        <!-- Bottom Bento Shelf: Collection Gallery -->
+        <section class="bento-shelf">
+          <div class="library-bar">
+            <div class="library-bar-left">
+              <span class="bento-label">Collection</span>
+              <div class="filters" role="tablist">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="video">Live</button>
+                <button class="filter-btn" data-filter="static">Static</button>
+              </div>
             </div>
+            <input
+              id="search-input"
+              class="search-input"
+              type="search"
+              placeholder="Search"
+              autocomplete="off"
+            />
           </div>
-          <input
-            id="search-input"
-            class="search-input"
-            type="search"
-            placeholder="Search"
-            autocomplete="off"
-          />
-        </div>
 
-        <!-- Scrollable Gallery -->
-        <main class="content">
           <div id="empty-state" class="empty-state hidden">
             <div class="empty-card">
               <img class="empty-crest" src="/logo.png" width="60" height="60" alt="Bloom" />
@@ -176,8 +168,8 @@
           </div>
 
           <div id="grid" class="grid"></div>
-        </main>
-      </div>
+        </section>
+      </main>
     </div>
 
     <div id="settings-modal" class="modal hidden">

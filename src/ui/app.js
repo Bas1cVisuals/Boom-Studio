@@ -371,7 +371,7 @@
     strip.replaceChildren();
 
     const maxW = Math.max(...monitors.map((m) => m.width || 1920), 1920);
-    const baseWidth = activeView === "screens" ? 290 : 210;
+    const _unused = maxW;
 
     if (hint) {
       if (state.settings.apply_to_all || monitors.length === 1) {
@@ -396,67 +396,50 @@
       const isSelected =
         state.settings.apply_to_all || selectedMonitor === m.id || monitors.length === 1;
 
-      const scale = Math.max(0.72, Math.min(1, (m.width || 1920) / maxW));
-      const bezelW = Math.round(baseWidth * scale);
-      const ratio = (m.height && m.width) ? m.height / m.width : 9 / 16;
-      const bezelH = Math.round(Math.max(82, bezelW * Math.min(0.78, Math.max(0.45, ratio))));
-
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = `desk-monitor${isSelected ? " active" : ""}`;
+      btn.className = `bento-display-card${isSelected ? " active" : ""}`;
       btn.title = `Target Display ${idx + 1} (${m.width}×${m.height})`;
 
-      const bezel = document.createElement("div");
-      bezel.className = "desk-bezel";
-      bezel.style.width = `${bezelW}px`;
-      bezel.style.height = `${bezelH}px`;
-
+      const thumb = document.createElement("div");
+      thumb.className = "display-thumb";
       const tUrl = thumbUrl(wp);
       if (tUrl) {
         const img = document.createElement("img");
         img.src = tUrl;
         img.alt = wp ? wp.name : "";
-        bezel.appendChild(img);
+        thumb.appendChild(img);
       } else {
-        const empty = document.createElement("div");
-        empty.className = "desk-bezel-empty";
-        empty.textContent = wp ? (wp.kind === "video" ? "LIVE" : "STATIC") : "No wallpaper";
-        bezel.appendChild(empty);
+        thumb.textContent = wp ? (wp.kind === "video" ? "LIVE" : "STATIC") : "Empty";
       }
+      btn.appendChild(thumb);
 
-      const overlay = document.createElement("div");
-      overlay.className = "desk-bezel-overlay";
+      const meta = document.createElement("div");
+      meta.className = "display-meta";
 
-      const chip = document.createElement("span");
-      chip.className = "desk-bezel-chip";
-      chip.textContent = wp
+      const title = document.createElement("div");
+      title.className = "display-title";
+      title.textContent = `Display ${idx + 1}${m.is_primary ? " · Primary" : ""}`;
+      meta.appendChild(title);
+
+      const res = document.createElement("div");
+      res.className = "display-res";
+      const statusTag = wp
         ? wp.kind === "video"
           ? state.pause_reason === "none"
             ? "Live"
             : "Paused"
           : "Static"
         : "Empty";
-      overlay.appendChild(chip);
+      res.textContent = `${m.width}×${m.height} · ${statusTag}`;
+      meta.appendChild(res);
 
-      const wpName = document.createElement("span");
-      wpName.className = "desk-bezel-name";
-      wpName.textContent = wp ? wp.name : `Display ${idx + 1}`;
-      overlay.appendChild(wpName);
+      const wpName = document.createElement("div");
+      wpName.className = "display-wp";
+      wpName.textContent = wp ? wp.name : "Click a wallpaper to assign";
+      meta.appendChild(wpName);
 
-      bezel.appendChild(overlay);
-      btn.appendChild(bezel);
-
-      const caption = document.createElement("div");
-      caption.className = "desk-caption";
-      const capName = document.createElement("span");
-      capName.className = "desk-caption-name";
-      capName.textContent = `Display ${idx + 1}${m.is_primary ? " · Primary" : ""}`;
-      const capRes = document.createElement("span");
-      capRes.className = "desk-caption-res";
-      capRes.textContent = `${m.width}×${m.height}`;
-      caption.appendChild(capName);
-      caption.appendChild(capRes);
-      btn.appendChild(caption);
+      btn.appendChild(meta);
 
       btn.onclick = () => {
         if (!state.platform.supports_per_monitor || monitors.length < 2) return;
@@ -624,17 +607,17 @@
     $("dock-title").textContent = active ? active.name : "No wallpaper active";
 
     const thumbImg = $("dock-thumb-img");
-    const dockThumb = $("dock-thumb");
+    const heroEmpty = $("hero-empty");
     const url = thumbUrl(active);
     if (url) {
       thumbImg.src = url;
       thumbImg.classList.remove("hidden");
-      if (dockThumb) dockThumb.classList.remove("hidden");
+      if (heroEmpty) heroEmpty.classList.add("hidden");
       updateAdaptiveGlow(url);
     } else {
       thumbImg.removeAttribute("src");
       thumbImg.classList.add("hidden");
-      if (dockThumb) dockThumb.classList.add("hidden");
+      if (heroEmpty) heroEmpty.classList.remove("hidden");
     }
 
     // Query strictly .fit-opt so .theme-opt controls are never touched

@@ -83,7 +83,7 @@ impl TrayHost {
             };
             RegisterClassExW(&wc);
 
-            let title = to_wide("Boom Live Wallpaper Studio Tray");
+            let title = to_wide("Bloom Live Wallpaper Studio Tray");
             let hwnd = CreateWindowExW(
                 Default::default(),
                 PCWSTR(cls.as_ptr()),
@@ -101,7 +101,7 @@ impl TrayHost {
 
             SetWindowLongPtrW(hwnd, GWLP_USERDATA, ctx_ptr as isize);
             let _ = WTSRegisterSessionNotification(hwnd, NOTIFY_FOR_THIS_SESSION);
-            add_tray_icon(hwnd, hicon, "Boom Live Wallpaper Studio");
+            add_tray_icon(hwnd, hicon, "Bloom Live Wallpaper Studio");
 
             Ok(Self { hwnd, hicon })
         }
@@ -207,7 +207,7 @@ unsafe extern "system" fn tray_wnd_proc(
         let ctx = &*ctx_ptr;
 
         if msg == ctx.taskbar_created_msg && ctx.taskbar_created_msg != 0 {
-            add_tray_icon(hwnd, ctx.hicon, "Boom Live Wallpaper Studio");
+            add_tray_icon(hwnd, ctx.hicon, "Bloom Live Wallpaper Studio");
             (ctx.callback)(PlatformEvent::TaskbarCreated);
             return LRESULT(0);
         }
@@ -283,7 +283,7 @@ unsafe fn show_context_menu(hwnd: HWND, ctx: &TrayContext) {
         return;
     };
 
-    let open_txt = to_wide("Open Boom Studio");
+    let open_txt = to_wide("Open Bloom Studio");
     let _ = AppendMenuW(menu, MF_STRING, CMD_OPEN, PCWSTR(open_txt.as_ptr()));
     let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
 
@@ -321,7 +321,7 @@ unsafe fn show_context_menu(hwnd: HWND, ctx: &TrayContext) {
     );
     let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
 
-    let quit_txt = to_wide("Quit Boom Studio");
+    let quit_txt = to_wide("Quit Bloom Studio");
     let _ = AppendMenuW(menu, MF_STRING, CMD_QUIT, PCWSTR(quit_txt.as_ptr()));
 
     let mut pt = POINT::default();

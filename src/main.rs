@@ -554,11 +554,11 @@ impl EngineState {
         tray.set_watcher_timer(sched.watcher_active);
 
         let tip = if !self.has_live() {
-            "Boom Live Wallpaper Studio — Static / Idle"
+            "Bloom Live Wallpaper Studio — Static / Idle"
         } else if paused {
-            "Boom Live Wallpaper Studio — Live Paused"
+            "Bloom Live Wallpaper Studio — Live Paused"
         } else {
-            "Boom Live Wallpaper Studio — Live Playing"
+            "Bloom Live Wallpaper Studio — Live Playing"
         };
         tray.update_tooltip(tip);
     }

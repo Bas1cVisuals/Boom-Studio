@@ -7,7 +7,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none';"
     />
-    <title>Boom Live Wallpaper Studio</title>
+    <title>Bloom Live Wallpaper Studio</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
@@ -19,14 +19,15 @@
       </div>
     </div>
 
-    <div class="studio-shell">
+    <div id="studio-shell" class="studio-shell">
+      <div class="ambient-glow" aria-hidden="true"></div>
       <!-- Slim Minimal Sidebar -->
       <aside class="sidebar">
         <div class="sidebar-top">
           <div class="brand">
-            <img class="brand-crest" src="/logo.png" width="28" height="28" alt="Boom" />
+            <img class="brand-crest" src="/logo.png" width="28" height="28" alt="Bloom" />
             <div class="brand-lockup">
-              <span class="brand-name">Boom</span>
+              <span class="brand-name">Bloom</span>
               <span class="brand-sub">Studio</span>
             </div>
           </div>
@@ -160,8 +161,8 @@
         <main class="content">
           <div id="empty-state" class="empty-state hidden">
             <div class="empty-card">
-              <img class="empty-crest" src="/logo.png" width="60" height="60" alt="Boom" />
-              <div class="empty-kicker">Boom Live Wallpaper Studio</div>
+              <img class="empty-crest" src="/logo.png" width="60" height="60" alt="Bloom" />
+              <div class="empty-kicker">Bloom Live Wallpaper Studio</div>
               <h2 id="empty-headline">Motion &amp; Stillness for Your Desktop</h2>
               <p id="empty-subcopy">Drop a live video or high-resolution still here, or browse your collection.</p>
               <div class="empty-tags">
@@ -246,7 +247,7 @@
               <label id="setting-row-startup" class="setting-row">
                 <div>
                   <div id="startup-title" class="setting-title">Launch on startup</div>
-                  <div id="startup-desc" class="setting-desc">Starts Boom Live Wallpaper Studio minimized in the system tray</div>
+                  <div id="startup-desc" class="setting-desc">Starts Bloom Live Wallpaper Studio minimized in the system tray</div>
                 </div>
                 <input type="checkbox" id="opt-startup" class="toggle" />
               </label>
@@ -304,7 +305,7 @@
           </div>
 
           <div id="setting-about" class="setting-note">
-            Boom Live Wallpaper Studio · Native Rust desktop wallpaper engine. Closing this window releases UI memory while your wallpaper stays active.
+            Bloom Live Wallpaper Studio · Native Rust desktop wallpaper engine. Closing this window releases UI memory while your wallpaper stays active.
           </div>
         </div>
       </div>

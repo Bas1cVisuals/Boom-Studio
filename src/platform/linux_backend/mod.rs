@@ -482,7 +482,7 @@ pub fn set_startup_enabled(enabled: bool) -> Result<()> {
         }
         let exe = std::env::current_exe()?;
         let content = format!(
-            "[Desktop Entry]\nType=Application\nName=Boom Live Wallpaper Studio\nExec=\"{}\" --minimized\nX-GNOME-Autostart-enabled=true\n",
+            "[Desktop Entry]\nType=Application\nName=Bloom Live Wallpaper Studio\nExec=\"{}\" --minimized\nX-GNOME-Autostart-enabled=true\n",
             exe.display()
         );
         fs::write(file, content)?;

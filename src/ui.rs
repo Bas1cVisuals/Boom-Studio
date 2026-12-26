@@ -210,7 +210,7 @@ impl UiWindow {
     ) -> Result<Self> {
         let icon = Icon::from_rgba(generate_icon_rgba(32), 32, 32).ok();
         let window = WindowBuilder::new()
-            .with_title("Boom Live Wallpaper Studio")
+            .with_title("Bloom Live Wallpaper Studio")
             .with_window_icon(icon)
             .with_visible(false)
             .with_inner_size(LogicalSize::new(1080.0, 720.0))

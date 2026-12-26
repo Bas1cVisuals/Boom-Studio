@@ -57,7 +57,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 
 const RUN_SUBKEY: &str = "Software\\Microsoft\\Windows\\CurrentVersion\\Run";
-const VALUE_NAME: &str = "Boom Live Wallpaper Studio";
+const VALUE_NAME: &str = "Bloom Live Wallpaper Studio";
 
 pub fn to_wide(s: &str) -> Vec<u16> {
     OsStr::new(s)
@@ -572,6 +572,7 @@ pub fn set_startup_enabled(enabled: bool) -> Result<()> {
         let name = to_wide(VALUE_NAME);
         let old_name = to_wide("Aurapaper");
         let old_display_name = to_wide("Aura Paper");
+        let old_boom_name = to_wide("Boom Live Wallpaper Studio");
         let mut hkey = HKEY::default();
         RegOpenKeyExW(
             HKEY_CURRENT_USER,
@@ -584,6 +585,7 @@ pub fn set_startup_enabled(enabled: bool) -> Result<()> {
 
         let _ = RegDeleteValueW(hkey, PCWSTR(old_name.as_ptr()));
         let _ = RegDeleteValueW(hkey, PCWSTR(old_display_name.as_ptr()));
+        let _ = RegDeleteValueW(hkey, PCWSTR(old_boom_name.as_ptr()));
         let res = if enabled {
             let exe = std::env::current_exe()?;
             let cmd = format!("\"{}\" --minimized", exe.display());

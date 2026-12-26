@@ -52,14 +52,14 @@ fn find_rc_exe() -> PathBuf {
 
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
-    println!("cargo:rerun-if-changed=src/ui/boom.ico");
+    println!("cargo:rerun-if-changed=src/ui/bloom.ico");
 
     if env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
         return;
     }
 
     let manifest_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR"));
-    let ico_path = manifest_dir.join("src").join("ui").join("boom.ico");
+    let ico_path = manifest_dir.join("src").join("ui").join("bloom.ico");
     assert!(
         ico_path.is_file(),
         "Missing icon file: {}",
@@ -67,14 +67,14 @@ fn main() {
     );
 
     let out_dir = PathBuf::from(env::var("OUT_DIR").expect("OUT_DIR not set"));
-    let rc_path = out_dir.join("boom_studio.rc");
-    let res_path = out_dir.join("boom_studio.res");
+    let rc_path = out_dir.join("bloom_studio.rc");
+    let res_path = out_dir.join("bloom_studio.res");
 
     let rc_content = format!(
         r#"1 ICON "{}"
 1 VERSIONINFO
-FILEVERSION 1,1,0,0
-PRODUCTVERSION 1,1,0,0
+FILEVERSION 2,0,0,0
+PRODUCTVERSION 2,0,0,0
 FILEFLAGSMASK 0x3fL
 FILEFLAGS 0x0L
 FILEOS 0x40004L
@@ -85,13 +85,13 @@ BEGIN
   BEGIN
     BLOCK "040904B0"
     BEGIN
-      VALUE "CompanyName", "Boom Studio"
-      VALUE "FileDescription", "Boom Live Wallpaper Studio — Lightweight Multi-Monitor Wallpaper Engine"
-      VALUE "FileVersion", "1.1.0.0"
-      VALUE "InternalName", "boom-studio"
-      VALUE "OriginalFilename", "Boom Studio.exe"
-      VALUE "ProductName", "Boom Live Wallpaper Studio"
-      VALUE "ProductVersion", "1.1.0.0"
+      VALUE "CompanyName", "Bloom Studio"
+      VALUE "FileDescription", "Bloom Live Wallpaper Studio — Lightweight Multi-Monitor Wallpaper Engine"
+      VALUE "FileVersion", "2.0.0.0"
+      VALUE "InternalName", "bloom-studio"
+      VALUE "OriginalFilename", "Bloom Studio.exe"
+      VALUE "ProductName", "Bloom Live Wallpaper Studio"
+      VALUE "ProductVersion", "2.0.0.0"
     END
   END
   BLOCK "VarFileInfo"

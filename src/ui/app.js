@@ -43,6 +43,41 @@
   let selectedMonitor = "all";
   let activeView = "library";
   let lastGridKey = "";
+  let lastGlowThumb = "";
+
+  function updateAdaptiveGlow(url) {
+    const shell = $("studio-shell");
+    if (!shell || !url || url === lastGlowThumb) return;
+    lastGlowThumb = url;
+    const probe = new Image();
+    probe.onload = () => {
+      try {
+        const c = document.createElement("canvas");
+        c.width = 8;
+        c.height = 8;
+        const ctx = c.getContext("2d");
+        if (!ctx) return;
+        ctx.drawImage(probe, 0, 0, 8, 8);
+        const data = ctx.getImageData(0, 0, 8, 8).data;
+        let r = 0, g = 0, b = 0, n = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          const lum = data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114;
+          if (lum > 18 && lum < 245) {
+            r += data[i];
+            g += data[i + 1];
+            b += data[i + 2];
+            n++;
+          }
+        }
+        if (n > 0) {
+          shell.style.setProperty("--glow-r", String(Math.round(r / n)));
+          shell.style.setProperty("--glow-g", String(Math.round(g / n)));
+          shell.style.setProperty("--glow-b", String(Math.round(b / n)));
+        }
+      } catch (_) {}
+    };
+    probe.src = url;
+  }
 
   const $ = (id) => document.getElementById(id);
 
@@ -192,10 +227,10 @@
     const startupDesc = $("startup-desc");
     if (os === "windows") {
       startupTitle.textContent = "Launch on Windows startup";
-      startupDesc.textContent = "Starts Boom Live Wallpaper Studio minimized in the system tray";
+      startupDesc.textContent = "Starts Bloom Live Wallpaper Studio minimized in the system tray";
     } else if (os === "linux") {
       startupTitle.textContent = "Launch on desktop login";
-      startupDesc.textContent = "Launches Boom Live Wallpaper Studio automatically on desktop login (XDG autostart)";
+      startupDesc.textContent = "Launches Bloom Live Wallpaper Studio automatically on desktop login (XDG autostart)";
     } else {
       startupTitle.textContent = "Launch on login";
       startupDesc.textContent = `Startup registration is not enabled automatically on ${osLabel}`;
@@ -267,7 +302,7 @@
     const trayHint = p.supports_tray
       ? "Closing this window releases UI memory while your wallpaper keeps running in the system tray."
       : "Your desktop wallpaper persists after closing this window.";
-    const verLabel = version ? `Boom Live Wallpaper Studio ${version}` : "Boom Live Wallpaper Studio";
+    const verLabel = version ? `Bloom Live Wallpaper Studio ${version}` : "Bloom Live Wallpaper Studio";
     $("setting-about").textContent = `${verLabel} · ${engineLabel} on ${osLabel}. ${trayHint}`;
 
     const ecoBtn = $("eco-pill-btn");
@@ -595,6 +630,7 @@
       thumbImg.src = url;
       thumbImg.classList.remove("hidden");
       if (dockThumb) dockThumb.classList.remove("hidden");
+      updateAdaptiveGlow(url);
     } else {
       thumbImg.removeAttribute("src");
       thumbImg.classList.add("hidden");
@@ -696,7 +732,7 @@
         actionsEl.classList.remove("hidden");
         dlBtn.classList.remove("hidden");
         skipBtn.classList.remove("hidden");
-        stripText.textContent = `Boom Live Wallpaper Studio v${st.version} is available.`;
+        stripText.textContent = `Bloom Live Wallpaper Studio v${st.version} is available.`;
         strip.classList.remove("hidden");
         break;
       case "downloading": {

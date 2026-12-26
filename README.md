@@ -57,7 +57,7 @@ The result is a **1.8 MB** standalone app with a clean monochrome **Minimal Stud
 
 ## How It Works (Honest Architecture)
 
-Boom splits the app into **two lightweight layers** so you get both native performance *and* a crisp modern UI:
+Bloom splits the app into **two lightweight layers** so you get both native performance *and* a crisp modern UI:
 
 ```mermaid
 flowchart LR
@@ -150,7 +150,7 @@ Generates crisp `480×270` cached JPEG previews atomically using a 3-tier fallba
 2. Clone the repository:
    ```powershell
    git clone https://github.com/Bas1cVisuals/Bloom-Studio.git
-   cd Boom-Studio
+   cd Bloom-Studio
    ```
 3. Build the optimized release executable:
    ```powershell
@@ -181,7 +181,21 @@ cargo build --release
 - **Does Bloom Studio use Electron?** No. It is a native Rust binary (~1.8 MB). It uses the OS's built-in WebView2 only while the Studio window is open, and destroys it when closed to the tray.
 - **Why does memory look higher while a 4K live video plays?** A single uncompressed 4K frame is ~33 MB in memory. Media Foundation's decode queue plus dual-monitor swapchains hold active frames while playing; pausing, using static wallpapers, or closing the Studio window trims memory immediately.
 - **Does it affect gaming FPS?** Enable **Auto-pause on fullscreen apps** (on by default) so live playback pauses automatically while you game.
-- **Do I need FFmpeg?** No. Windows Media Foundation handles common formats out of the box; if you happen to have `ffmpeg` installed on `PATH`, Boom quietly uses it as a fallback for exotic preview codecs.
+- **Do I need FFmpeg?** No. Windows Media Foundation handles common formats out of the box; if you happen to have `ffmpeg` installed on `PATH`, Bloom quietly uses it as a fallback for exotic preview codecs.
+
+---
+
+## How Boom Became Bloom
+
+**Bloom Live Wallpaper Studio** didn't start with a marketing deck — it started with frustration over heavy desktop wallpaper apps that kept a full browser running in RAM while you worked or gamed.
+
+1. **The Early Spark (`Aura Paper`):** A tiny native Rust experiment proving Windows live video wallpapers could run on **Direct3D 11 + DirectComposition + Media Foundation** with an on-demand UI that unloads the moment you close it.
+2. **The Performance Push (`Boom Studio` — `v1.0` to `v1.1`):** Separated into a clean standalone project with wide-codec `480×270` thumbnail previews, flash-free launch / instant close, auto `trim_memory()`, real Windows/Linux installers, and a **Single-Decode Shared Multi-Monitor Engine** (`1` decoder shared across synced displays).
+3. **Finding the Soul (`Bloom Studio` — `v2.0` to `v2.1`):** The loud name *Boom* didn't match a calm, design-first desktop tool. It evolved into **Bloom** — evoking light, depth, and smooth motion — paired with the **Sculpted Ceramic Bloom icon**, **Adaptive Glow** over pure Black & White, and the **Bento Studio Dashboard** with **drag-to-display** multi-monitor control.
+
+### Where Bloom Goes Next
+- **Zero-bloat power features:** Per-monitor occlusion/Game Mode hooks, scene profiles, and optional native HLSL ambient/audio-reactive shaders directly inside Direct3D 11.
+- **Uncompromising discipline:** Every future update ships fast, small, signed, and quiet in the tray — built for people who care about both *how their desktop looks* and *how smoothly their PC runs*.
 
 ---
 

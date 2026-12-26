@@ -67,7 +67,7 @@ jobs:
           cat << EOF > "$PKG/usr/share/applications/boom-studio.desktop"
           [Desktop Entry]
           Type=Application
-          Name=Boom Live Wallpaper Studio
+          Name=Bloom Live Wallpaper Studio
           Comment=Ultra-lightweight multi-monitor live & static wallpaper engine
           Exec=boom-studio
           Icon=boom-studio
@@ -116,7 +116,7 @@ jobs:
           cat << EOF > "$PKG/usr/share/applications/boom-studio.desktop"
           [Desktop Entry]
           Type=Application
-          Name=Boom Live Wallpaper Studio
+          Name=Bloom Live Wallpaper Studio
           Comment=Ultra-lightweight multi-monitor live & static wallpaper engine
           Exec=boom-studio
           Icon=boom-studio

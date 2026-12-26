@@ -1,5 +1,5 @@
 name: Feature Request
-description: Suggest an improvement, optimization, or new feature for Boom Live Wallpaper Studio
+description: Suggest an improvement, optimization, or new feature for Bloom Live Wallpaper Studio
 title: "[Feature]: "
 labels: ["enhancement"]
 body:
@@ -7,7 +7,7 @@ body:
     id: summary
     attributes:
       label: Feature idea
-      description: What would you like Boom Studio to do?
+      description: What would you like Bloom Studio to do?
     validations:
       required: true
   - type: textarea

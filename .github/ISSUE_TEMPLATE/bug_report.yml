@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a bug, crash, codec issue, or multi-monitor problem in Boom Live Wallpaper Studio
+description: Report a bug, crash, codec issue, or multi-monitor problem in Bloom Live Wallpaper Studio
 title: "[Bug]: "
 labels: ["bug"]
 body:
@@ -15,7 +15,7 @@ body:
     attributes:
       label: Steps to reproduce
       placeholder: |
-        1. Open Boom Studio
+        1. Open Bloom Studio
         2. Apply ...
         3. Observe ...
     validations:
@@ -36,8 +36,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: Boom Studio Version
-      placeholder: "e.g. v1.1.0"
+      label: Bloom Studio Version
+      placeholder: "e.g. v2.1.0"
     validations:
       required: true
   - type: textarea

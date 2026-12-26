@@ -35,6 +35,17 @@
 
 ---
 
+## Preview
+
+<p align="center">
+  <img src=".github/assets/preview.jpg" alt="Bloom Live Wallpaper Studio — Bento Dashboard Preview" width="100%" />
+</p>
+<p align="center">
+  <sub>Bento Studio Dashboard — Adaptive Glow, Now Playing hero, stacked Displays with drag-to-assign, and borderless Collection shelf.</sub>
+</p>
+
+---
+
 ## Download & Install
 
 No coding or build tools required — grab the latest installer for your device from [**Releases**](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest):
@@ -210,6 +221,8 @@ cargo build --release
 
 ## Contributing & Security
 
+- **Like Bloom Studio?** Consider giving it a **Star** — it helps others discover a lightweight native alternative.
+- **Want to contribute?** Read [CONTRIBUTING.md](CONTRIBUTING.md) to get set up in minutes.
 - **Found a bug or codec issue?** Open a structured [Bug Report](https://github.com/Bas1cVisuals/Bloom-Studio/issues/new?template=bug_report.yml).
 - **Have an idea?** Share a [Feature Request](https://github.com/Bas1cVisuals/Bloom-Studio/issues/new?template=feature_request.yml) or join [Discussions](https://github.com/Bas1cVisuals/Bloom-Studio/discussions).
 - **Security issue?** Please follow [SECURITY.md](SECURITY.md) for private reporting.

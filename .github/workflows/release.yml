@@ -16,6 +16,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-pc-windows-msvc
+      - uses: Swatinem/rust-cache@v2
       - run: cargo build --release --target x86_64-pc-windows-msvc
       - run: cargo build --release --target aarch64-pc-windows-msvc
       - name: Build Windows Setup installers (Inno Setup)
@@ -48,6 +49,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
       - name: Install GTK / WebKitGTK dependencies
         run: |
           sudo apt-get update
@@ -96,6 +98,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
       - name: Install GTK / WebKitGTK dependencies
         run: |
           sudo apt-get update
@@ -141,10 +144,12 @@ jobs:
 
   build-macos-arm64:
     runs-on: macos-latest
+    timeout-minutes: 10
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
       - run: cargo build --release
       - name: Package .app inside .dmg and tar.gz
         run: |
@@ -197,6 +202,11 @@ jobs:
         with:
           path: artifacts
           merge-multiple: true
+      - name: Generate SHA-256 checksums
+        run: |
+          cd artifacts
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
       - name: Generate release notes
         run: |
           VER="${GITHUB_REF_NAME#v}"

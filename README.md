@@ -35,11 +35,11 @@ No coding or build tools needed — grab the installer for your device from the 
 | :--- | :--- | :--- | :--- |
 | **Windows 10 / 11** | `x86_64` *(Most PCs)* | [**`BoomStudio-Setup-x86_64.exe`**](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/BoomStudio-Setup-x86_64.exe) | [`Boom-Studio-windows-x86_64.exe`](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/Boom-Studio-windows-x86_64.exe) |
 | **Windows 11 on ARM** | `ARM64` *(Snapdragon X)* | [**`BoomStudio-Setup-arm64.exe`**](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/BoomStudio-Setup-arm64.exe) | [`Boom-Studio-windows-arm64.exe`](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/Boom-Studio-windows-arm64.exe) |
-| **Ubuntu / Debian** | `x86_64` | [**`boom-studio_1.0.0_amd64.deb`**](https://github.com/Bas1cVisuals/Boom-Studio/releases/download/v1.0.0/boom-studio_1.0.0_amd64.deb) | [`boom-studio-linux-x86_64.tar.gz`](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/boom-studio-linux-x86_64.tar.gz) |
-| **Linux ARM64 / Raspberry Pi** | `ARM64` | [**`boom-studio_1.0.0_arm64.deb`**](https://github.com/Bas1cVisuals/Boom-Studio/releases/download/v1.0.0/boom-studio_1.0.0_arm64.deb) | [`boom-studio-linux-arm64.tar.gz`](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/boom-studio-linux-arm64.tar.gz) |
+| **Ubuntu / Debian** | `x86_64` | [**`boom-studio_1.1.0_amd64.deb`**](https://github.com/Bas1cVisuals/Boom-Studio/releases/download/v1.1.0/boom-studio_1.1.0_amd64.deb) | [`boom-studio-linux-x86_64.tar.gz`](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/boom-studio-linux-x86_64.tar.gz) |
+| **Linux ARM64 / Raspberry Pi** | `ARM64` | [**`boom-studio_1.1.0_arm64.deb`**](https://github.com/Bas1cVisuals/Boom-Studio/releases/download/v1.1.0/boom-studio_1.1.0_arm64.deb) | [`boom-studio-linux-arm64.tar.gz`](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/boom-studio-linux-arm64.tar.gz) |
 | **macOS** | `ARM64` *(Apple Silicon)* | [**`BoomStudio-macOS-arm64.dmg`**](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/BoomStudio-macOS-arm64.dmg) | [`boom-studio-macos-arm64.tar.gz`](https://github.com/Bas1cVisuals/Boom-Studio/releases/latest/download/boom-studio-macos-arm64.tar.gz) |
 
-> **Windows SmartScreen:** Because the app is brand-new and unsigned, Windows may show *"Windows protected your PC"* — click **More info → Run anyway**.
+> **Windows SmartScreen:** Because the app is brand-new and unsigned, Windows may show *"Windows protected your PC"* — click **More info → Run anyway**. Every release includes `SHA256SUMS.txt` so you can verify downloads.
 
 ---
 

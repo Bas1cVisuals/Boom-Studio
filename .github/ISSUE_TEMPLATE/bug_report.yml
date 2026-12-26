@@ -1,0 +1,48 @@
+name: Bug Report
+description: Report a bug, crash, codec issue, or multi-monitor problem in Boom Live Wallpaper Studio
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Briefly describe the bug and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Boom Studio
+        2. Apply ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows 11 (x64)
+        - Windows 11 (ARM64)
+        - Windows 10 (x64)
+        - Linux (x64)
+        - Linux (ARM64)
+        - macOS (ARM64)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Boom Studio Version
+      placeholder: "e.g. v1.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Display & GPU Setup
+      description: Number of monitors, resolutions, GPU model, and video codec/resolution if relevant.
+      placeholder: "e.g. Dual monitor (2560x1600 + 1920x1080), RTX 4060, MP4 H.264 4K"

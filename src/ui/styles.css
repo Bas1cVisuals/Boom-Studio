@@ -556,6 +556,12 @@ html, body {
   box-shadow: 0 0 0 1px var(--text);
 }
 
+.bento-display-card.drag-target {
+  border-color: var(--text);
+  box-shadow: 0 0 0 2px var(--text), 0 12px 30px rgba(0, 0, 0, 0.25);
+  transform: scale(1.02);
+}
+
 .display-thumb {
   width: 96px;
   height: 58px;

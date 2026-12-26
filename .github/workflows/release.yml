@@ -28,21 +28,21 @@ jobs:
           }
           $ver = "${{ github.ref_name }}".TrimStart('v')
           $repoRoot = (Get-Location).Path
-          Copy-Item target\x86_64-pc-windows-msvc\release\boom-studio.exe Boom-Studio-windows-x86_64.exe
-          Copy-Item target\aarch64-pc-windows-msvc\release\boom-studio.exe Boom-Studio-windows-arm64.exe
-          & $iscc "/DAppVersion=$ver" "/DArchName=x86_64" "/DSourceExe=$repoRoot\Boom-Studio-windows-x86_64.exe" "/DOutputName=BoomStudio-Setup-x86_64" ".github\installer\boom-studio.iss"
+          Copy-Item target\x86_64-pc-windows-msvc\release\boom-studio.exe Bloom-Studio-windows-x86_64.exe
+          Copy-Item target\aarch64-pc-windows-msvc\release\boom-studio.exe Bloom-Studio-windows-arm64.exe
+          & $iscc "/DAppVersion=$ver" "/DArchName=x86_64" "/DSourceExe=$repoRoot\Bloom-Studio-windows-x86_64.exe" "/DOutputName=BloomStudio-Setup-x86_64" ".github\installer\boom-studio.iss"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          & $iscc "/DAppVersion=$ver" "/DArchName=arm64" "/DSourceExe=$repoRoot\Boom-Studio-windows-arm64.exe" "/DOutputName=BoomStudio-Setup-arm64" ".github\installer\boom-studio.iss"
+          & $iscc "/DAppVersion=$ver" "/DArchName=arm64" "/DSourceExe=$repoRoot\Bloom-Studio-windows-arm64.exe" "/DOutputName=BloomStudio-Setup-arm64" ".github\installer\boom-studio.iss"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Move-Item ".github\installer\BoomStudio-Setup-*.exe" .
+          Move-Item ".github\installer\BloomStudio-Setup-*.exe" .
       - uses: actions/upload-artifact@v4
         with:
           name: windows-binaries
           path: |
-            BoomStudio-Setup-x86_64.exe
-            BoomStudio-Setup-arm64.exe
-            Boom-Studio-windows-x86_64.exe
-            Boom-Studio-windows-arm64.exe
+            BloomStudio-Setup-x86_64.exe
+            BloomStudio-Setup-arm64.exe
+            Bloom-Studio-windows-x86_64.exe
+            Bloom-Studio-windows-arm64.exe
 
   build-linux-x64:
     runs-on: ubuntu-latest
@@ -218,8 +218,8 @@ jobs:
           ### Download & Install (Recommended)
           | Platform | Architecture | Installer | Portable |
           | :--- | :--- | :--- | :--- |
-          | **Windows 10 / 11** | \`x86_64\` (Most PCs) | \`BoomStudio-Setup-x86_64.exe\` | \`Boom-Studio-windows-x86_64.exe\` |
-          | **Windows 11 on ARM** | \`ARM64\` (Snapdragon X) | \`BoomStudio-Setup-arm64.exe\` | \`Boom-Studio-windows-arm64.exe\` |
+          | **Windows 10 / 11** | \`x86_64\` (Most PCs) | \`BloomStudio-Setup-x86_64.exe\` | \`Bloom-Studio-windows-x86_64.exe\` |
+          | **Windows 11 on ARM** | \`ARM64\` (Snapdragon X) | \`BloomStudio-Setup-arm64.exe\` | \`Bloom-Studio-windows-arm64.exe\` |
           | **Ubuntu / Debian / Raspberry Pi OS** | \`x86_64\` | \`boom-studio_${VER}_amd64.deb\` | \`boom-studio-linux-x86_64.tar.gz\` |
           | **Ubuntu / Debian / Raspberry Pi OS** | \`ARM64\` | \`boom-studio_${VER}_arm64.deb\` | \`boom-studio-linux-arm64.tar.gz\` |
           | **macOS** | \`ARM64\` (Apple Silicon) | \`BoomStudio-macOS-arm64.dmg\` | \`boom-studio-macos-arm64.tar.gz\` |

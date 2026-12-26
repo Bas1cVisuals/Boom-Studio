@@ -1,14 +1,14 @@
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "2.1.0"
 #endif
 #ifndef ArchName
   #define ArchName "x86_64"
 #endif
 #ifndef SourceExe
-  #define SourceExe "Boom Studio.exe"
+  #define SourceExe "Bloom Studio.exe"
 #endif
 #ifndef OutputName
-  #define OutputName "BoomStudio-Setup-x86_64"
+  #define OutputName "BloomStudio-Setup-x86_64"
 #endif
 
 [Setup]
@@ -19,15 +19,15 @@ AppPublisher=Bloom Studio
 AppPublisherURL=https://github.com/Bas1cVisuals/Bloom-Studio
 AppSupportURL=https://github.com/Bas1cVisuals/Bloom-Studio/issues
 AppUpdatesURL=https://github.com/Bas1cVisuals/Bloom-Studio/releases
-DefaultDirName={autopf}\Boom Studio
-DefaultGroupName=Boom Studio
+DefaultDirName={autopf}\Bloom Studio
+DefaultGroupName=Bloom Studio
 AllowNoIcons=yes
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
 OutputDir=.
 OutputBaseFilename={#OutputName}
 SetupIconFile=..\..\src\ui\bloom.ico
-UninstallDisplayIcon={app}\Boom Studio.exe
+UninstallDisplayIcon={app}\Bloom Studio.exe
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
@@ -48,15 +48,15 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Name: "startup"; Description: "Launch Bloom Live Wallpaper Studio automatically when Windows starts"; GroupDescription: "Startup:"
 
 [Files]
-Source: "{#SourceExe}"; DestDir: "{app}"; DestName: "Boom Studio.exe"; Flags: ignoreversion
+Source: "{#SourceExe}"; DestDir: "{app}"; DestName: "Bloom Studio.exe"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\Bloom Live Wallpaper Studio"; Filename: "{app}\Boom Studio.exe"; IconFilename: "{app}\Boom Studio.exe"
+Name: "{group}\Bloom Live Wallpaper Studio"; Filename: "{app}\Bloom Studio.exe"; IconFilename: "{app}\Bloom Studio.exe"
 Name: "{group}\Uninstall Bloom Studio"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\Bloom Live Wallpaper Studio"; Filename: "{app}\Boom Studio.exe"; IconFilename: "{app}\Boom Studio.exe"; Tasks: desktopicon
+Name: "{autodesktop}\Bloom Live Wallpaper Studio"; Filename: "{app}\Bloom Studio.exe"; IconFilename: "{app}\Bloom Studio.exe"; Tasks: desktopicon
 
 [Registry]
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "Bloom Live Wallpaper Studio"; ValueData: """{app}\Boom Studio.exe"" --minimized"; Flags: uninsdeletevalue; Tasks: startup
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "Bloom Live Wallpaper Studio"; ValueData: """{app}\Bloom Studio.exe"" --minimized"; Flags: uninsdeletevalue; Tasks: startup
 
 [Run]
-Filename: "{app}\Boom Studio.exe"; Description: "{cm:LaunchProgram,Bloom Live Wallpaper Studio}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Bloom Studio.exe"; Description: "{cm:LaunchProgram,Bloom Live Wallpaper Studio}"; Flags: nowait postinstall skipifsilent

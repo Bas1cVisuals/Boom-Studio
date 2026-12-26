@@ -377,14 +377,16 @@
       if (state.settings.apply_to_all || monitors.length === 1) {
         hint.textContent =
           monitors.length > 1
-            ? "All displays synced — click any screen to assign individually"
+            ? state.has_live
+              ? "Synced · 1 Shared Decoder"
+              : "Synced · All displays"
             : "Click any wallpaper below to apply";
       } else {
         const idx = monitors.findIndex((m) => m.id === selectedMonitor);
         hint.textContent =
           idx >= 0
-            ? `Targeting Display ${idx + 1} — click any wallpaper below to assign`
-            : "Click a screen to target it";
+            ? `Targeting Display ${idx + 1} · Drag any wallpaper onto a card`
+            : "Click or drop onto a display card";
       }
     }
 
@@ -453,6 +455,32 @@
         }
       };
 
+      // Drag-and-drop wallpaper card straight onto a display card
+      btn.ondragover = (e) => {
+        if (e.dataTransfer && Array.from(e.dataTransfer.types).includes("application/x-bloom-wp")) {
+          e.preventDefault();
+          btn.classList.add("drag-target");
+        }
+      };
+      btn.ondragleave = () => {
+        btn.classList.remove("drag-target");
+      };
+      btn.ondrop = (e) => {
+        const wpId = e.dataTransfer ? e.dataTransfer.getData("application/x-bloom-wp") : "";
+        btn.classList.remove("drag-target");
+        if (!wpId) return;
+        e.preventDefault();
+        e.stopPropagation();
+        selectedMonitor = m.id;
+        if (state.settings.apply_to_all && monitors.length > 1 && state.platform.supports_per_monitor) {
+          post("update_settings", { apply_to_all: false });
+        }
+        post("apply", {
+          id: wpId,
+          monitor_id: monitors.length > 1 && state.platform.supports_per_monitor ? m.id : null,
+        });
+      };
+
       strip.appendChild(btn);
     });
   }
@@ -496,6 +524,12 @@
       const card = document.createElement("div");
       card.className = `card${isActive ? " active" : ""}${item.missing ? " missing" : ""}`;
       card.tabIndex = 0;
+      card.draggable = !item.missing;
+      card.ondragstart = (e) => {
+        if (item.missing || !e.dataTransfer) return;
+        e.dataTransfer.setData("application/x-bloom-wp", item.id);
+        e.dataTransfer.effectAllowed = "copy";
+      };
 
       const applyCard = () => {
         post("apply", {

@@ -73,8 +73,8 @@ fn main() {
     let rc_content = format!(
         r#"1 ICON "{}"
 1 VERSIONINFO
-FILEVERSION 2,0,0,0
-PRODUCTVERSION 2,0,0,0
+FILEVERSION 2,1,0,0
+PRODUCTVERSION 2,1,0,0
 FILEFLAGSMASK 0x3fL
 FILEFLAGS 0x0L
 FILEOS 0x40004L
@@ -87,11 +87,11 @@ BEGIN
     BEGIN
       VALUE "CompanyName", "Bloom Studio"
       VALUE "FileDescription", "Bloom Live Wallpaper Studio — Lightweight Multi-Monitor Wallpaper Engine"
-      VALUE "FileVersion", "2.0.0.0"
+      VALUE "FileVersion", "2.1.0.0"
       VALUE "InternalName", "bloom-studio"
       VALUE "OriginalFilename", "Bloom Studio.exe"
       VALUE "ProductName", "Bloom Live Wallpaper Studio"
-      VALUE "ProductVersion", "2.0.0.0"
+      VALUE "ProductVersion", "2.1.0.0"
     END
   END
   BLOCK "VarFileInfo"

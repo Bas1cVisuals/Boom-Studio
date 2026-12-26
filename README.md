@@ -33,10 +33,10 @@ No coding or build tools needed — grab the installer for your device from the 
 
 | Platform | Architecture | Recommended Installer | Portable Binary |
 | :--- | :--- | :--- | :--- |
-| **Windows 10 / 11** | `x86_64` *(Most PCs)* | [**`BoomStudio-Setup-x86_64.exe`**](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/BoomStudio-Setup-x86_64.exe) | [`Boom-Studio-windows-x86_64.exe`](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/Boom-Studio-windows-x86_64.exe) |
-| **Windows 11 on ARM** | `ARM64` *(Snapdragon X)* | [**`BoomStudio-Setup-arm64.exe`**](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/BoomStudio-Setup-arm64.exe) | [`Boom-Studio-windows-arm64.exe`](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/Boom-Studio-windows-arm64.exe) |
-| **Ubuntu / Debian** | `x86_64` | [**`boom-studio_1.1.0_amd64.deb`**](https://github.com/Bas1cVisuals/Bloom-Studio/releases/download/v1.1.0/boom-studio_1.1.0_amd64.deb) | [`boom-studio-linux-x86_64.tar.gz`](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/boom-studio-linux-x86_64.tar.gz) |
-| **Linux ARM64 / Raspberry Pi** | `ARM64` | [**`boom-studio_1.1.0_arm64.deb`**](https://github.com/Bas1cVisuals/Bloom-Studio/releases/download/v1.1.0/boom-studio_1.1.0_arm64.deb) | [`boom-studio-linux-arm64.tar.gz`](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/boom-studio-linux-arm64.tar.gz) |
+| **Windows 10 / 11** | `x86_64` *(Most PCs)* | [**`BloomStudio-Setup-x86_64.exe`**](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/BloomStudio-Setup-x86_64.exe) | [`Bloom-Studio-windows-x86_64.exe`](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/Bloom-Studio-windows-x86_64.exe) |
+| **Windows 11 on ARM** | `ARM64` *(Snapdragon X)* | [**`BloomStudio-Setup-arm64.exe`**](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/BloomStudio-Setup-arm64.exe) | [`Bloom-Studio-windows-arm64.exe`](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/Bloom-Studio-windows-arm64.exe) |
+| **Ubuntu / Debian** | `x86_64` | [**`boom-studio_2.1.0_amd64.deb`**](https://github.com/Bas1cVisuals/Bloom-Studio/releases/download/v2.1.0/boom-studio_2.1.0_amd64.deb) | [`boom-studio-linux-x86_64.tar.gz`](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/boom-studio-linux-x86_64.tar.gz) |
+| **Linux ARM64 / Raspberry Pi** | `ARM64` | [**`boom-studio_2.1.0_arm64.deb`**](https://github.com/Bas1cVisuals/Bloom-Studio/releases/download/v2.1.0/boom-studio_2.1.0_arm64.deb) | [`boom-studio-linux-arm64.tar.gz`](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/boom-studio-linux-arm64.tar.gz) |
 | **macOS** | `ARM64` *(Apple Silicon)* | [**`BoomStudio-macOS-arm64.dmg`**](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/BoomStudio-macOS-arm64.dmg) | [`boom-studio-macos-arm64.tar.gz`](https://github.com/Bas1cVisuals/Bloom-Studio/releases/latest/download/boom-studio-macos-arm64.tar.gz) |
 
 > **Windows SmartScreen:** Because the app is brand-new and unsigned, Windows may show *"Windows protected your PC"* — click **More info → Run anyway**. Every release includes `SHA256SUMS.txt` so you can verify downloads.
@@ -101,11 +101,11 @@ flowchart LR
 
 ## Key Features
 
-### Minimal Studio + Visual Desk UI
-- **Slim Monochrome Sidebar** — Clean navigation (`Library`, `Screens`, `Settings`), pulsing live status dot, 1-click **Eco** toggle, and Dark / Light theme switch.
-- **Visual Desk** — Proportional preview bezels for every connected monitor (`2560×1600`, `1920×1080`, etc.) showing your actual assigned wallpaper thumbnails inside each screen. Compact in **Library**, expanded in **Screens**.
-- **Sync All or Per-Monitor** — Click any monitor bezel to target that display individually, or toggle **Sync All** in one click.
-- **Borderless Gallery & Smooth Motion** — Clean `16:9` cards with hover-only actions and GPU-only `transform`/`opacity` animations (`prefers-reduced-motion` supported).
+### Bento Studio Dashboard + Adaptive Glow
+- **Minimal Top Bar (No Sidebar)** — Sculpted Ceramic Bloom icon, live pulsing status dot, 1-click **Eco** toggle, Black / White theme switch, Settings, and **`+ Add Media`**.
+- **Now Playing Hero Tile** — Full-bleed rounded preview with frosted glass **`Pause` / `Mute` / `Stop`**, **`Fill / Fit / Stretch`**, volume slider, and **`Synced · 1 Shared Decoder`** indicator.
+- **Stacked Display Cards + Drag-to-Display** — Click **or drag any wallpaper card straight onto Display 1 or Display 2** to assign it instantly, or toggle **Sync All**.
+- **Adaptive Ambient Glow** — Zero-bloat `8×8` `<canvas>` color sampler smoothly tints the studio backlight behind the frosted Bento cards to match your active wallpaper over pure Black (`#09090b`) or White (`#fafafa`).
 - **Redesigned Settings** — Grouped cards (`Appearance`, `Performance & Power`, `Displays & Startup`, `Updates`) with custom pill toggle switches.
 
 ### Wide-Codec Media Previews (Zero Bloat)
